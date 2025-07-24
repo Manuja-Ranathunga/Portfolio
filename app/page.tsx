@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
 
 export default function Portfolio() {
-  const [darkMode, setDarkMode] = useState(false)
+  const [darkMode, setDarkMode] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [showBackToTop, setShowBackToTop] = useState(false)
   const [activeSection, setActiveSection] = useState("home")
@@ -270,19 +270,14 @@ export default function Portfolio() {
               >
                 <Button
                   className="bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-700 hover:to-teal-600 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg"
-                  onClick={() => window.open("#", "_blank")}
+                  onClick={() => window.open("https://github.com/Manuja-Ranathunga", "_blank")}
                 >
                   <Github className="w-4 h-4 mr-2" />
                   GitHub
                 </Button>
                 <Button
-                  variant="outline"
-                  className={`transition-all duration-300 hover:scale-105 ${
-                    darkMode
-                      ? "bg-transparent border-slate-600 text-gray-200 hover:bg-slate-700 hover:border-slate-500"
-                      : "bg-transparent border-slate-300 text-gray-700 hover:bg-slate-50 hover:border-slate-400"
-                  }`}
-                  onClick={() => window.open("#", "_blank")}
+                  className="bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-700 hover:to-teal-600 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg"
+                  onClick={() => window.open("https://www.linkedin.com/in/manuja-mathiesha-624408304/", "_blank")}
                 >
                   <Linkedin className="w-4 h-4 mr-2" />
                   LinkedIn
@@ -312,12 +307,11 @@ export default function Portfolio() {
                   className={`w-80 h-80 rounded-full ${darkMode ? "bg-gradient-to-br from-blue-600/20 to-teal-500/20" : "bg-gradient-to-br from-blue-100 to-teal-100"} flex items-center justify-center`}
                 >
                   <img
-                    src="/placeholder.svg?height=300&width=300"
+                    src="/assets/images/me.jpg"
                     alt="Manuja Mathiesha"
                     className="w-72 h-72 rounded-full object-cover shadow-2xl hover:scale-105 transition-transform duration-300"
                   />
                 </div>
-                <div className="absolute -inset-4 bg-gradient-to-r from-blue-600 to-teal-500 rounded-full opacity-20 blur-xl animate-pulse" />
               </div>
             </motion.div>
           </div>
@@ -683,7 +677,7 @@ export default function Portfolio() {
                       ? "bg-transparent border-slate-600 text-gray-200 hover:bg-slate-700 hover:border-slate-500"
                       : "bg-transparent border-slate-300 text-gray-700 hover:bg-slate-50 hover:border-slate-400"
                   }`}
-                  onClick={() => window.open("#", "_blank")}
+                  onClick={() => window.open("https://github.com/Manuja-Ranathunga", "_blank")}
                 >
                   <Github className="w-5 h-5" />
                 </Button>
@@ -695,7 +689,7 @@ export default function Portfolio() {
                       ? "bg-transparent border-slate-600 text-gray-200 hover:bg-slate-700 hover:border-slate-500"
                       : "bg-transparent border-slate-300 text-gray-700 hover:bg-slate-50 hover:border-slate-400"
                   }`}
-                  onClick={() => window.open("#", "_blank")}
+                  onClick={() => window.open("https://www.linkedin.com/in/manuja-mathiesha-624408304/", "_blank")}
                 >
                   <Linkedin className="w-5 h-5" />
                 </Button>
