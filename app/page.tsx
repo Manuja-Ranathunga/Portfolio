@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Moon, Sun, Menu, X, ChevronUp, Download, Mail, Phone, MapPin, Github, Linkedin } from "lucide-react"
+import { Moon, Sun, Menu, X, ChevronUp, Download, Mail, Phone, MapPin, Github, Linkedin, CheckCircle, XCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -14,6 +14,8 @@ export default function Portfolio() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [showBackToTop, setShowBackToTop] = useState(false)
   const [activeSection, setActiveSection] = useState("home")
+  const [formStatus, setFormStatus] = useState<null | "success" | "error">(null)
+  const [formMessage, setFormMessage] = useState("")
 
   useEffect(() => {
     const handleScroll = () => {
@@ -67,7 +69,7 @@ export default function Portfolio() {
       description:
         "Designed and simulated a basic nanoprocessor architecture using VHDL, including register bank, ALU, instruction decoder, and program ROM.",
       technologies: ["VHDL", "Vivado", "Basys 3 Board"],
-      github: "#",
+      github: "https://github.com/Manuja-Ranathunga/Nanoprocessor-Design.git",
     },
     {
       title: "Vision-Guided Robot",
@@ -134,7 +136,7 @@ export default function Portfolio() {
               animate={{ opacity: 1, x: 0 }}
               className="text-xl font-bold bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent"
             >
-              Manuja Mathiesha
+              Manuja Ranathunga
             </motion.div>
 
             {/* Desktop Navigation */}
@@ -239,7 +241,7 @@ export default function Portfolio() {
                 className={`text-4xl md:text-6xl font-bold mb-4 ${darkMode ? "text-gray-100" : "text-gray-900"}`}
               >
                 <span className="bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">
-                  Manuja Mathiesha
+                  Manuja Ranathunga
                 </span>
               </motion.h1>
 
@@ -277,7 +279,7 @@ export default function Portfolio() {
                 </Button>
                 <Button
                   className="bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-700 hover:to-teal-600 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg"
-                  onClick={() => window.open("https://www.linkedin.com/in/manuja-mathiesha-624408304/", "_blank")}
+                  onClick={() => window.open("https://www.linkedin.com/in/manuja-mathiesha-624408304", "_blank")}
                 >
                   <Linkedin className="w-4 h-4 mr-2" />
                   LinkedIn
@@ -289,6 +291,7 @@ export default function Portfolio() {
                       ? "bg-transparent border-slate-600 text-gray-200 hover:bg-slate-700 hover:border-slate-500"
                       : "bg-transparent border-slate-300 text-gray-700 hover:bg-slate-50 hover:border-slate-400"
                   }`}
+                  onClick={() => window.open("/assets/documents/cv.pdf", "_blank")}
                 >
                   <Download className="w-4 h-4 mr-2" />
                   Download CV
@@ -343,19 +346,10 @@ export default function Portfolio() {
               className=""
             >
               <p className={`text-lg leading-relaxed ${darkMode ? "text-gray-200" : "text-gray-700"}`}>
-                I am{" "}
-                <span className="font-semibold text-teal-600">
-                  Jayasinghe Pathirannahelage Manuja Mathiesha Ranathunga
-                </span>
-                , a second-year Computer Science and Engineering undergraduate at the University of Moratuwa, Sri Lanka.
-                I am deeply passionate about{" "}
-                <span className="font-semibold text-blue-600">Artificial Intelligence</span>,
-                <span className="font-semibold text-blue-600"> Web Development</span>, and
-                <span className="font-semibold text-blue-600"> Computer Architecture design</span>.
+                I am <span className="font-semibold text-teal-600">Manuja Ranathunga</span>, a second-year Computer Science and Engineering undergraduate at the University of Moratuwa, Sri Lanka. I am deeply passionate about <span className="font-semibold text-blue-600">Artificial Intelligence</span>, <span className="font-semibold text-blue-600">Web Development</span>, and <span className="font-semibold text-blue-600">Computer Architecture design</span>.
               </p>
               <p className={`text-lg leading-relaxed mt-4 ${darkMode ? "text-gray-200" : "text-gray-700"}`}>
-                Some of my key projects include designing a custom nanoprocessor using VHDL and building a vision-guided
-                robot with Arduino and Raspberry Pi for robotics competitions.
+                Some of my key projects include designing a custom nanoprocessor using VHDL and building a vision-guided robot with Arduino and Raspberry Pi for robotics competitions.
               </p>
               <p className={`text-lg leading-relaxed mt-4 ${darkMode ? "text-gray-200" : "text-gray-700"}`}>
                 Outside academics, I love hiking in nature, reading novels, swimming, and watching movies.
@@ -660,7 +654,7 @@ export default function Portfolio() {
                 </div>
                 <div className="flex items-center space-x-3">
                   <Mail className="w-5 h-5 text-teal-500" />
-                  <span className={`${darkMode ? "text-gray-200" : "text-gray-700"}`}>manujar.23@cse.mrt.ac.lk</span>
+                  <span className={`${darkMode ? "text-gray-200" : "text-gray-700"}`}>manujamatheeshabc@gmail.com</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <MapPin className="w-5 h-5 text-teal-500" />
@@ -689,7 +683,7 @@ export default function Portfolio() {
                       ? "bg-transparent border-slate-600 text-gray-200 hover:bg-slate-700 hover:border-slate-500"
                       : "bg-transparent border-slate-300 text-gray-700 hover:bg-slate-50 hover:border-slate-400"
                   }`}
-                  onClick={() => window.open("https://www.linkedin.com/in/manuja-mathiesha-624408304/", "_blank")}
+                  onClick={() => window.open("https://www.linkedin.com/in/manuja-mathiesha-624408304", "_blank")}
                 >
                   <Linkedin className="w-5 h-5" />
                 </Button>
@@ -704,24 +698,77 @@ export default function Portfolio() {
             >
               <Card className={`${darkMode ? "bg-slate-800 border-slate-700" : "bg-white border-slate-200"}`}>
                 <CardContent className="p-6">
-                  <form className="space-y-4">
+                  <form
+                    className="space-y-4"
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      setFormStatus(null);
+                      setFormMessage("");
+                      const form = e.target as HTMLFormElement;
+                      const formData = new FormData(form);
+                      try {
+                        const response = await fetch("https://formspree.io/f/movljowp", {
+                          method: "POST",
+                          body: formData,
+                          headers: {
+                            Accept: "application/json",
+                          },
+                        });
+                        const data = await response.json();
+                        if (response.ok) {
+                          setFormStatus("success");
+                          setFormMessage("Your message has been sent successfully!");
+                          form.reset();
+                        } else {
+                          setFormStatus("error");
+                          setFormMessage(data?.error || "Something went wrong. Please try again later.");
+                        }
+                      } catch (error) {
+                        setFormStatus("error");
+                        setFormMessage("Something went wrong. Please try again later.");
+                      }
+                    }}
+                  >
+                    <input type="hidden" name="_subject" value="New message from portfolio contact form" />
                     <div>
-                      <Input placeholder="Your Name" className="transition-all duration-300 focus:scale-105" />
+                      <Input name="name" placeholder="Your Name" className="transition-all duration-300 focus:scale-105" required />
                     </div>
                     <div>
                       <Input
+                        name="email"
                         type="email"
                         placeholder="Your Email"
                         className="transition-all duration-300 focus:scale-105"
+                        required
                       />
                     </div>
                     <div>
                       <Textarea
+                        name="message"
                         placeholder="Your Message"
                         rows={5}
                         className="transition-all duration-300 focus:scale-105"
+                        required
                       />
                     </div>
+                    {/* Status message above the button */}
+                    {(formStatus === "success" || formStatus === "error") && (
+                      <div
+                        className={`w-full flex items-center justify-between px-4 py-3 mb-2 rounded-lg font-medium shadow-md transition-all duration-300
+                          ${formStatus === "success"
+                            ? "bg-green-500/90 border border-green-600 text-white hover:bg-green-600/95 scale-105 hover:shadow-lg animate-bounce-in"
+                            : "bg-red-500/90 border border-red-600 text-white hover:bg-red-600/95 scale-105 hover:shadow-lg animate-bounce-in"}
+                        `}
+                        tabIndex={0}
+                      >
+                        <span>{formMessage}</span>
+                        {formStatus === "success" ? (
+                          <CheckCircle className="w-5 h-5 ml-2 text-white flex-shrink-0" />
+                        ) : (
+                          <XCircle className="w-5 h-5 ml-2 text-white flex-shrink-0" />
+                        )}
+                      </div>
+                    )}
                     <Button
                       type="submit"
                       className="w-full bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-700 hover:to-teal-600 text-white transition-all duration-300 hover:scale-105 hover:shadow-lg"
@@ -741,14 +788,7 @@ export default function Portfolio() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className={`text-sm ${darkMode ? "text-gray-300" : "text-gray-600"}`}>
-              © 2025 Manuja Mathiesha. All rights reserved. Made with{" "}
-              <motion.span
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 1, repeat: Number.POSITIVE_INFINITY }}
-                className="text-red-500"
-              >
-                ❤️
-              </motion.span>
+              © 2025 Manuja Ranathunga. All rights reserved.
             </p>
             <div className="flex space-x-4 mt-4 md:mt-0">
               <Button
