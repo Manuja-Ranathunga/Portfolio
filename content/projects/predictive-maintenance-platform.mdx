@@ -1,0 +1,34 @@
+---
+title: Predictive Maintenance Platform
+summary: A multi-tenant platform that streams industrial telemetry and predicts equipment faults before they happen.
+date: 2026-05-18
+status: completed
+featured: true
+team: Team project, Software Engineering module (CS3023)
+role: Machine learning pipeline
+tags: [Distributed Systems, Machine Learning, Backend]
+stack: [Python, scikit-learn, XGBoost, FastAPI, Apache Kafka, PostgreSQL, Docker]
+links:
+  - label: GitHub
+    href: https://github.com/PredictiveOps/Pred
+---
+
+## Overview
+
+Organisations register their equipment, stream telemetry from edge devices, and get notified when a machine needs maintenance. Each organisation is a separate tenant with its own data.
+
+## Architecture
+
+The platform is a set of event-driven microservices:
+
+- Edge devices publish telemetry over MQTT to a Mosquitto broker.
+- Events flow through **Apache Kafka** to the event-processing and notification services.
+- **PostgreSQL** stores state, with a separate database per service.
+- **Keycloak** handles authentication, and a **Kong** gateway forwards each request's tenant identity to the services behind it.
+- Everything runs in Docker, with a separate GitOps repository for deployment.
+
+## My part: the ML pipeline
+
+- Started with unsupervised anomaly detection using an Isolation Forest.
+- Evolved the pipeline into a supervised XGBoost classifier for fault prediction.
+- Shipped the model behind a FastAPI service with PostgreSQL storage.

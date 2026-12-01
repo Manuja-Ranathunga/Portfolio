@@ -1,0 +1,42 @@
+---
+title: Agricultural Price Forecasting
+summary: Forecasting short-term vegetable price spikes in Sri Lanka's import-isolated market, published at IEEE MERCon 2026.
+date: 2026-06-28
+status: completed
+featured: true
+highlight: Best Paper Award · IEEE MERCon 2026
+team: Research team of 9
+tags: [Machine Learning, Research, Time Series]
+stack: [Python, XGBoost, LightGBM, Optuna, scikit-learn, Pandas, NumPy]
+links:
+  - label: Paper (arXiv)
+    href: https://arxiv.org/abs/2606.29248
+  - label: GitHub
+    href: https://github.com/RanugaVW/SL-Vegetable-Price-Forecaster
+---
+
+## Why it matters
+
+Sri Lanka's vegetable market is largely import-isolated, so a supply disruption can double prices within a week. We wanted to know whether that volatility is predictable, and early enough to be useful to farmers, traders and policymakers.
+
+## Data
+
+We built an integrated dataset covering **12 vegetable varieties across 14 market centres from 2013 to 2019**. It combines retail and farm-gate prices from HARTI with weather, diesel prices and exchange rates.
+
+Weather is aligned to where vegetables are *grown*, not where they are sold. Leek prices in Colombo depend on rain in Nuwara Eliya, so each market is mapped to the districts that supply it.
+
+## Approach
+
+A gradient-boosted ensemble of XGBoost and LightGBM, tuned with Optuna and validated with time-series cross-validation. We compared a single unified model against season-specific models for Sri Lanka's two cultivation seasons, *Maha* (October–April) and *Yala* (May–September).
+
+## Results
+
+| Model | Accuracy | R² |
+| --- | --- | --- |
+| Unified | 90.84% | 0.9281 |
+| Yala-specific | — | 0.9420 |
+| Unified, unseen 2024 data | 85.96% | — |
+
+Season-specific models fit better within their season, while the unified model gave the best overall accuracy. On a completely unseen 2024 hyperinflation period, the unified model held 85.96% accuracy without retraining and tracked the major price surges.
+
+The paper, *"When Prices Double in a Week: Forecasting of Agricultural Volatility in Import-Isolated Markets"*, received the Best Paper Award in the Data Science & AI category at IEEE MERCon 2026. The dataset and code are public.

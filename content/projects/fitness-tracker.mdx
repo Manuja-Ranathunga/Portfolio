@@ -1,0 +1,21 @@
+---
+title: ML-Based Fitness Tracker
+summary: Classifies barbell exercises and counts reps from wearable accelerometer and gyroscope data.
+date: 2026-09-16
+status: completed
+tags: [Machine Learning, Time Series]
+stack: [Python, Pandas, NumPy, scikit-learn, SciPy, Matplotlib]
+links:
+  - label: GitHub
+    href: https://github.com/Manuja-Ranathunga/Fitness-Tracker
+---
+
+## Overview
+
+Wearable MetaMotion sensors record raw accelerometer and gyroscope readings during a workout. This project turns that noisy signal into two answers: which of five barbell lifts is being performed (bench press, deadlift, overhead press, row or squat), and how many reps were done.
+
+## Pipeline
+
+1. **Cleaning.** Split the raw sensor data, handled missing values, and removed outliers from the time series using Chauvenet's criterion.
+2. **Feature engineering.** Applied a low-pass filter to remove noise, then extracted numerical, temporal and frequency-domain features that capture how each movement differs.
+3. **Modelling.** Trained classifiers to tell the exercises apart, and counted repetitions from peaks in the filtered signal.

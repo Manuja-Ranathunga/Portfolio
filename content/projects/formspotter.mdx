@@ -1,0 +1,25 @@
+---
+title: FormSpotter
+summary: A web app for tracking exercise form in real time, with pose detection that stays on your device.
+date: 2026-08-26
+status: ongoing
+tags: [Full-stack]
+stack: [React, TypeScript, Vite, FastAPI, SQLAlchemy, PostgreSQL, Docker]
+links:
+  - label: GitHub
+    href: https://github.com/Manuja-Ranathunga/AiCoach
+---
+
+## Overview
+
+FormSpotter watches you exercise through your camera and checks your form rep by rep. Pose detection is designed to run in the browser, so **camera frames never leave your device**. The backend only stores aggregated session results such as scores and streaks.
+
+## Status
+
+The full app already runs end to end, including accounts, an exercise catalog, workout sessions and history, against a mock pose engine. Swapping in the real pose-detection model is the next step.
+
+## Stack
+
+- **Frontend:** React and Vite with TypeScript, React Router, TanStack Query and Zustand.
+- **Backend:** FastAPI with async SQLAlchemy 2.0, Alembic migrations and JWT authentication.
+- **Database:** PostgreSQL 16 via Docker Compose.

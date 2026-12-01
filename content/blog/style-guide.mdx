@@ -1,0 +1,80 @@
+---
+title: A tour of what a post can do
+description: A reference post showing every formatting option this blog supports. It is a draft, so it only appears while running the site locally.
+date: 2026-12-01
+tags: [Meta, Writing]
+draft: true
+---
+
+This post is a cheat sheet for writing on this site. It's marked `draft: true`, so you can see it at `npm run dev` but it never appears on the live site.
+
+## Text
+
+Regular paragraphs, **bold**, *italic*, `inline code` and [links](https://nextjs.org). Links to other pages on the site, like the [projects page](/projects), navigate instantly.
+
+> Blockquotes are good for a quote, or for a line you want the reader to slow down on.
+
+### Lists
+
+- Unordered lists get a small green dot
+- They can hold **formatting** too
+
+1. Ordered lists are numbered
+2. For steps that happen in sequence
+
+## Code
+
+Fenced code blocks are highlighted at build time, in both light and dark mode. Add a title, and highlight lines with `{…}`:
+
+```python title="train.py" {4-5}
+import pandas as pd
+from xgboost import XGBRegressor
+
+model = XGBRegressor(n_estimators=500, learning_rate=0.05)
+model.fit(X_train, y_train)
+
+print(model.score(X_test, y_test))
+```
+
+```ts
+export function slugify(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+```
+
+## Math
+
+Inline math like $R^2 = 0.9281$ sits in a sentence. Display math gets its own line:
+
+$$
+\hat{y}_t = \sum_{k=1}^{K} w_k \, f_k(\mathbf{x}_t), \qquad \sum_k w_k = 1
+$$
+
+## Tables
+
+| Model | Accuracy | R² |
+| --- | --- | --- |
+| XGBoost | 89.1% | 0.91 |
+| Ensemble | 90.8% | 0.93 |
+
+## Callouts
+
+<Callout type="tip" title="Good to know">
+Use callouts sparingly: for asides, caveats or a key takeaway.
+</Callout>
+
+<Callout type="warning">
+The `warning` type is for things that could trip a reader up.
+</Callout>
+
+## Images
+
+Drop images into `public/images/blog/` and use standard Markdown: `![Alt text](/images/blog/chart.png)`. If you know an image's size, `<Figure>` adds a caption and optimises it:
+
+```mdx
+<Figure src="/images/blog/chart.png" alt="Validation loss by epoch" width={1200} height={700} caption="Validation loss flattens after epoch 40." />
+```
+
+---
+
+That's everything. Delete this file whenever you like.
