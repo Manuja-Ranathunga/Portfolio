@@ -1,16 +1,13 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import portrait from "@/assets/portrait.jpg";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "@/components/icons";
-import { Section } from "@/components/layout";
+import { ArrowRight, Award, Download, SocialGlyph } from "@/components/icons";
+import { Section, ViewAllLink } from "@/components/layout";
 import { PostList } from "@/components/post-row";
-import { ProjectRow } from "@/components/project-row";
+import { ProjectCard } from "@/components/project-card";
 import { site } from "@/config/site";
 import { getFeaturedProjects, getPosts, getProjects } from "@/lib/content";
 import { formatMonth } from "@/lib/format";
-
-const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
 export default function HomePage() {
   const featured = getFeaturedProjects();
@@ -35,129 +32,152 @@ export default function HomePage() {
       />
 
       {/* Hero */}
-      <section className="pt-10 pb-16 md:pt-20 md:pb-24">
-        <p className="rise font-mono text-xs text-muted" style={delay(0)}>
-          Computer Science &amp; Engineering · {site.affiliation}
-        </p>
-
-        <h1 className="hero-title mt-6 font-serif text-[clamp(3.1rem,10vw,7.25rem)] leading-[1] tracking-[-0.035em]">
-          <span className="rise inline-block" style={delay(80)}>
-            Hi, I’m
-          </span>{" "}
-          <span className="portrait-chip rise" style={delay(260)} aria-hidden>
-            <Image
-              src={portrait}
-              alt=""
-              fill
-              priority
-              sizes="(min-width: 768px) 170px, 90px"
-              className="object-cover object-[50%_22%]"
-            />
-          </span>{" "}
-          <span className="rise inline-block text-tea italic" style={delay(180)}>
-            Manuja.
-          </span>
-        </h1>
-
-        <div className="mt-10 max-w-[36rem] md:mt-14 md:ml-[13rem]">
-          <p className="rise text-[1.3rem] leading-[1.5] md:text-[1.45rem]" style={delay(380)}>
-            I study computer science and like building things end to end: web backends,
-            event-driven systems, data pipelines, and the machine learning models that sit on
-            top of them. This is where I keep my projects and write about what I’m learning.
-          </p>
-          <div className="rise mt-8 flex flex-wrap gap-3" style={delay(480)}>
-            <Link href="/projects" className="btn btn-solid">
-              Browse projects
-              <ArrowRight className="size-3.5" />
+      <section className="grid items-center gap-10 py-14 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16 md:py-24">
+        <div className="order-2 md:order-1">
+          {site.highlight && (
+            <Link
+              href={site.highlight.href}
+              prefetch
+              className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pr-3 pl-2 text-xs font-medium text-muted transition-colors hover:text-ink"
+            >
+              <span className="grid size-5 place-items-center rounded-full bg-accent-soft text-accent">
+                <Award className="size-3.5" />
+              </span>
+              {site.highlight.text}
+              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
             </Link>
-            <a href={site.cv} className="btn btn-ghost" download>
+          )}
+
+          <h1 className="mt-6 text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            {site.name}
+          </h1>
+          <p className="mt-4 text-lg font-medium text-ink/80 sm:text-xl">{site.hero.title}</p>
+          <p className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+            {site.hero.intro}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/projects" className="btn btn-primary">
+              View projects
+              <ArrowRight className="size-4" />
+            </Link>
+            <a href={site.cv} className="btn btn-secondary" download>
+              <Download className="size-4" />
               Download CV
-              <ArrowDown className="size-3.5" />
             </a>
+            <span className="mx-1 hidden h-6 w-px bg-line sm:block" aria-hidden />
+            {site.socials.map((social) => (
+              <a
+                key={social.href}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                title={social.label}
+                className="icon-btn"
+              >
+                <SocialGlyph icon={social.icon} className="size-[1.15rem]" />
+              </a>
+            ))}
           </div>
+        </div>
+
+        <div className="order-1 md:order-2">
+          <Image
+            src={portrait}
+            alt={`Portrait of ${site.name}`}
+            priority
+            placeholder="blur"
+            sizes="(min-width: 1024px) 320px, (min-width: 768px) 280px, 160px"
+            className="aspect-[4/5] w-40 rounded-2xl border border-line object-cover object-[50%_25%] shadow-xl shadow-slate-900/10 md:w-[17.5rem] lg:w-80"
+          />
         </div>
       </section>
 
-      {/* Now */}
-      <Section label="Now">
-        <dl className="divide-y divide-rule">
-          {site.now.map((item) => (
-            <div key={item.label} className="grid gap-x-6 gap-y-1 py-4 first:pt-0 sm:grid-cols-[7rem_minmax(0,1fr)]">
-              <dt className="font-mono text-xs text-tea sm:pt-1.5">{item.label}</dt>
-              <dd className="leading-[1.55]">
+      {/* Currently */}
+      <Section title="Currently" description={`What I'm focused on right now. Updated ${formatMonth(site.nowUpdated)}.`}>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {site.now.map((item) => {
+            const body = (
+              <>
+                <p className="text-xs font-semibold tracking-wider text-accent uppercase">{item.label}</p>
+                <p className="mt-2 text-sm leading-6 text-ink">{item.text}</p>
+              </>
+            );
+            return (
+              <li key={item.label}>
                 {item.href ? (
-                  <Link href={item.href} prefetch className="decoration-rule underline-offset-[0.2em] hover:text-tea hover:underline">
-                    {item.text}
+                  <Link href={item.href} prefetch className="card card-link block h-full p-5">
+                    {body}
                   </Link>
                 ) : (
-                  item.text
+                  <div className="card h-full p-5">{body}</div>
                 )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-6 font-mono text-xs text-muted">Updated {formatMonth(site.nowUpdated)}</p>
+              </li>
+            );
+          })}
+        </ul>
       </Section>
 
-      {/* Selected work */}
+      {/* Featured projects */}
       {featured.length > 0 && (
-        <Section label="Selected work">
-          <ul className="-mt-7 divide-y divide-rule">
+        <Section
+          title="Featured projects"
+          description="A selection of recent work across machine learning, distributed systems and web development."
+          action={<ViewAllLink href="/projects">View all {projectCount} projects</ViewAllLink>}
+        >
+          <ul className="grid gap-5 md:grid-cols-2">
             {featured.map((project) => (
               <li key={project.slug}>
-                <ProjectRow project={project} />
+                <ProjectCard project={project} />
               </li>
             ))}
           </ul>
-          <Link href="/projects" className="link mt-4 inline-flex items-center gap-2 font-mono text-sm">
-            All {projectCount} projects
-            <ArrowRight className="size-3.5" />
-          </Link>
         </Section>
       )}
 
-      {/* Writing */}
+      {/* Latest writing */}
       {posts.length > 0 && (
-        <Section label="Writing">
-          <PostList posts={posts} showYear />
-          <Link href="/blog" className="link mt-4 inline-flex items-center gap-2 font-mono text-sm">
-            All posts
-            <ArrowRight className="size-3.5" />
-          </Link>
+        <Section
+          title="Latest writing"
+          description="Notes on what I'm building and learning."
+          action={<ViewAllLink href="/blog">All posts</ViewAllLink>}
+        >
+          <PostList posts={posts} />
         </Section>
       )}
 
       {/* Contact */}
-      <Section label="Say hello">
-        <p className="max-w-[34rem] text-[1.3rem] leading-[1.5]">
-          The quickest way to reach me is a message on LinkedIn. My code lives on GitHub, and my CV
-          is a click away.
-        </p>
-        <ul className="mt-7 flex flex-wrap gap-3">
-          {site.socials.map((social) => (
-            <li key={social.href}>
-              <a href={social.href} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="card flex flex-col gap-8 bg-surface p-8 md:flex-row md:items-center md:justify-between md:p-10">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight text-ink">Get in touch</h2>
+            <p className="mt-2 max-w-xl leading-7 text-muted">
+              Interested in my work or want to collaborate? The quickest way to reach me is a
+              message on LinkedIn.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {site.socials.map((social) => (
+              <a
+                key={social.href}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`btn ${social.icon === "linkedin" ? "btn-primary" : "btn-secondary"}`}
+              >
+                <SocialGlyph icon={social.icon} className="size-4" />
                 {social.label}
-                <ArrowUpRight className="size-3.5" />
               </a>
-            </li>
-          ))}
-          {site.email && (
-            <li>
-              <a href={`mailto:${site.email}`} className="btn btn-ghost">
+            ))}
+            {site.email && (
+              <a href={`mailto:${site.email}`} className="btn btn-secondary">
                 Email
-                <ArrowUpRight className="size-3.5" />
               </a>
-            </li>
-          )}
-          <li>
-            <a href={site.cv} className="btn btn-ghost" download>
-              CV
-              <ArrowDown className="size-3.5" />
-            </a>
-          </li>
-        </ul>
-      </Section>
+            )}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

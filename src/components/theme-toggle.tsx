@@ -37,10 +37,10 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label="Toggle dark mode"
       title="Toggle dark mode"
-      className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-paper-raised hover:text-ink"
+      className="grid size-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface hover:text-ink"
     >
-      <Moon className="size-[1.1rem] dark:hidden" />
-      <Sun className="hidden size-[1.15rem] dark:block" />
+      <Moon className="size-[1.05rem] dark:hidden" />
+      <Sun className="hidden size-[1.1rem] dark:block" />
     </button>
   );
 }

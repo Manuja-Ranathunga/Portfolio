@@ -12,6 +12,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
 import { slugify } from "./format";
+import { getProjectMedia, type MediaItem } from "./media";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const SHOW_DRAFTS = process.env.NODE_ENV !== "production";
@@ -40,8 +41,8 @@ const projectSchema = z.object({
   team: z.string().optional(),
   highlight: z.string().optional(),
   links: z.array(link).default([]),
+  /** File name in public/media/projects/<slug>/ to use as the cover. Defaults to the first file. */
   cover: z.string().optional(),
-  coverAlt: z.string().optional(),
   featured: z.boolean().default(false),
   draft: z.boolean().default(false),
 });
@@ -55,7 +56,12 @@ const postSchema = z.object({
   draft: z.boolean().default(false),
 });
 
-export type Project = z.infer<typeof projectSchema> & { slug: string; body: string };
+export type Project = z.infer<typeof projectSchema> & {
+  slug: string;
+  body: string;
+  /** Screenshots and videos from public/media/projects/<slug>/, cover first. */
+  media: MediaItem[];
+};
 export type Post = z.infer<typeof postSchema> & {
   slug: string;
   body: string;
@@ -105,6 +111,7 @@ const newestFirst = (a: { date: string }, b: { date: string }) => b.date.localeC
 function loadProjects(): Project[] {
   return readCollection("projects", projectSchema)
     .filter(visible)
+    .map((project) => ({ ...project, media: getProjectMedia(project.slug, project.title, project.cover) }))
     .sort((a, b) => {
       if ((a.status === "ongoing") !== (b.status === "ongoing")) {
         return a.status === "ongoing" ? -1 : 1;

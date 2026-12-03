@@ -11,7 +11,7 @@ import "katex/dist/katex.min.css";
 import { mdxComponents } from "./mdx-components";
 
 const prettyCode: PrettyCodeOptions = {
-  theme: { light: "vitesse-light", dark: "vitesse-dark" },
+  theme: { light: "github-light", dark: "github-dark" },
   keepBackground: false,
   defaultLang: { block: "plaintext" },
 };

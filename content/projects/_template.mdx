@@ -17,10 +17,17 @@ links:                                   # optional
     href: https://github.com/you/repo
   - label: Live demo
     href: https://example.com
-cover: /images/projects/my-project.png   # optional, put the image in public/images/projects
-coverAlt: Screenshot of the dashboard    # describe the cover image
+cover: 02-dashboard.png                  # optional, which file in the media folder is the cover
+                                         # (defaults to the first file by name; see below)
 draft: true                              # true = only visible while running `npm run dev`
 ---
+
+{/*
+  Screenshots and demo videos: create the folder public/media/projects/<file-name>/
+  (same name as this .mdx file) and drop images (.png .jpg .webp .gif .svg) or
+  videos (.mp4 .webm) into it. They appear on the page automatically.
+  Name files to set the order and captions: 01-dashboard.png -> "Dashboard".
+*/}
 
 ## Overview
 

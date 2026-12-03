@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeft, ArrowRight } from "@/components/icons";
-import { MarginGrid, PageFallback } from "@/components/layout";
+import { BackLink, PageFallback, PagerLinks } from "@/components/layout";
 import { MDXContent } from "@/components/mdx-content";
 import { site } from "@/config/site";
 import { EMPTY_PARAM, getPost, getPosts, neighbours } from "@/lib/content";
@@ -53,96 +52,50 @@ async function PostArticle({ params }: { params: Params }) {
   const { previous: newer, next: older } = neighbours(getPosts(), slug);
 
   return (
-    <article>
-      <header className="pt-6 pb-12 md:pt-10 md:pb-16">
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-ink"
-        >
-          <ArrowLeft className="size-3.5" />
-          All posts
-        </Link>
+    <article className="mx-auto max-w-3xl pt-10 md:pt-14">
+      <BackLink href="/blog">All posts</BackLink>
 
-        <MarginGrid
-          className="mt-10 md:mt-14"
-          margin={
-            <p className="font-mono text-xs leading-[1.8] text-muted md:pt-4">
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
-              <br />
-              {post.readingTime} min read
-            </p>
-          }
-        >
-          <h1 className="display-title">
-            {post.title}
-            {post.draft && <span className="draft-badge">Draft</span>}
-          </h1>
-          <p className="mt-6 max-w-[38rem] text-[1.3rem] leading-[1.5] text-muted">{post.description}</p>
-        </MarginGrid>
+      <header className="mt-8 border-b border-line pb-8">
+        {post.tags.length > 0 && (
+          <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm font-semibold">
+            {post.tags.map((tag) => (
+              <li key={tag}>
+                <Link href={`/blog/tags/${slugify(tag)}`} prefetch className="text-accent hover:text-accent-hover">
+                  {tag}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        <h1 className="mt-3 text-4xl font-bold tracking-tight text-ink md:text-5xl">
+          {post.title}
+          {post.draft && <span className="draft-badge">Draft</span>}
+        </h1>
+        <p className="mt-5 text-lg leading-8 text-muted">{post.description}</p>
+        <p className="mt-6 text-sm text-subtle">
+          <span className="font-medium text-ink">{site.name}</span>
+          {" · "}
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
+          {" · "}
+          {post.readingTime} min read
+          {post.updated && (
+            <>
+              {" · Updated "}
+              <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+            </>
+          )}
+        </p>
       </header>
 
-      <div className="border-t border-rule pt-10 md:pt-14">
-        <MarginGrid
-          margin={
-            <div className="space-y-5 font-mono text-xs">
-              {post.updated && (
-                <p className="text-muted">
-                  Updated
-                  <br />
-                  <time dateTime={post.updated} className="text-ink">
-                    {formatDate(post.updated)}
-                  </time>
-                </p>
-              )}
-              {post.tags.length > 0 && (
-                <div>
-                  <p className="text-muted">Filed under</p>
-                  <ul className="mt-1 flex flex-wrap gap-x-3 md:block">
-                    {post.tags.map((tag) => (
-                      <li key={tag}>
-                        <Link href={`/blog/tags/${slugify(tag)}`} prefetch className="link">
-                          {tag}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          }
-        >
-          <div className="max-w-[42rem]">
-            <MDXContent source={post.body} />
-          </div>
-        </MarginGrid>
+      <div className="pt-10">
+        <MDXContent source={post.body} />
       </div>
 
-      {(newer || older) && (
-        <nav aria-label="More posts" className="mt-20 grid gap-6 border-t border-rule pt-8 sm:grid-cols-2 md:mt-28">
-          {older ? (
-            <Link href={`/blog/${older.slug}`} prefetch className="group">
-              <span className="inline-flex items-center gap-2 font-mono text-xs text-muted">
-                <ArrowLeft className="size-3.5" /> Older
-              </span>
-              <span className="mt-2 block font-serif text-[1.35rem] leading-tight transition-colors group-hover:text-tea">
-                {older.title}
-              </span>
-            </Link>
-          ) : (
-            <span />
-          )}
-          {newer && (
-            <Link href={`/blog/${newer.slug}`} prefetch className="group sm:text-right">
-              <span className="inline-flex items-center gap-2 font-mono text-xs text-muted">
-                Newer <ArrowRight className="size-3.5" />
-              </span>
-              <span className="mt-2 block font-serif text-[1.35rem] leading-tight transition-colors group-hover:text-tea">
-                {newer.title}
-              </span>
-            </Link>
-          )}
-        </nav>
-      )}
+      <PagerLinks
+        label="More posts"
+        previous={older && { href: `/blog/${older.slug}`, title: older.title, caption: "Older post" }}
+        next={newer && { href: `/blog/${newer.slug}`, title: newer.title, caption: "Newer post" }}
+      />
     </article>
   );
 }

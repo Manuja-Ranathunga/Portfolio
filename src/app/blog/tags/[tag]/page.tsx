@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeft } from "@/components/icons";
-import { MarginGrid, PageFallback, PageHeader } from "@/components/layout";
+import { BackLink, PageFallback, PageHeader } from "@/components/layout";
 import { PostList } from "@/components/post-row";
 import { TagLinks } from "@/components/tag-links";
 import { EMPTY_PARAM, collectTags, getPosts } from "@/lib/content";
@@ -44,30 +42,21 @@ async function TagListing({ params }: { params: Params }) {
 
   return (
     <>
-      <PageHeader kicker="Topic" title={tag.name}>
+      <div className="pt-10 md:pt-14">
+        <BackLink href="/blog">All posts</BackLink>
+      </div>
+      <PageHeader eyebrow="Topic" title={tag.name}>
         <p>
           {posts.length} {posts.length === 1 ? "post" : "posts"} on this topic.
         </p>
-        <Link
-          href="/blog"
-          className="mt-4 inline-flex items-center gap-2 font-mono text-xs transition-colors hover:text-ink"
-        >
-          <ArrowLeft className="size-3.5" />
-          All posts
-        </Link>
       </PageHeader>
 
-      {allTags.length > 1 && (
-        <MarginGrid className="pb-10" margin={<p className="section-label">Topics</p>}>
-          <TagLinks tags={allTags} active={tag.slug} />
-        </MarginGrid>
-      )}
-
-      <section className="border-t border-rule py-10 md:py-14">
-        <MarginGrid margin={<h2 className="section-label">Posts</h2>}>
-          <PostList posts={posts} showYear />
-        </MarginGrid>
-      </section>
+      <div className="border-t border-line pt-8">
+        {allTags.length > 1 && <TagLinks tags={allTags} active={tag.slug} />}
+        <div className="mt-10">
+          <PostList posts={posts} />
+        </div>
+      </div>
     </>
   );
 }

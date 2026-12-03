@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Sparkle } from "@/components/icons";
-import { MarginGrid, PageFallback } from "@/components/layout";
+import { Suspense, type ReactNode } from "react";
+import { ArrowUpRight } from "@/components/icons";
+import { BackLink, PageFallback, PagerLinks } from "@/components/layout";
 import { MDXContent } from "@/components/mdx-content";
-import { ProjectStatus } from "@/components/project-row";
+import { HighlightBadge, StatusBadge, TechTags } from "@/components/project-card";
+import { MediaGallery, MediaHero, MediaPlaceholder } from "@/components/project-media";
+import { site } from "@/config/site";
 import { EMPTY_PARAM, getProject, getProjects, neighbours } from "@/lib/content";
 import { yearOf } from "@/lib/format";
 
@@ -47,132 +47,99 @@ async function ProjectArticle({ params }: { params: Params }) {
   if (!project) notFound();
 
   const { previous, next } = neighbours(getProjects(), slug);
+  const [cover, ...gallery] = project.media;
 
   const facts = [
     { label: "Year", value: yearOf(project.date) },
-    { label: "Status", value: <ProjectStatus project={project} showYear={false} /> },
+    { label: "Status", value: <StatusBadge status={project.status} /> },
     project.role && { label: "Role", value: project.role },
     project.team && { label: "Team", value: project.team },
-  ].filter(Boolean) as { label: string; value: React.ReactNode }[];
+  ].filter(Boolean) as { label: string; value: ReactNode }[];
 
   return (
-    <article>
-      <header className="pt-6 pb-12 md:pt-10 md:pb-16">
-        <Link
-          href="/projects"
-          className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-ink"
-        >
-          <ArrowLeft className="size-3.5" />
-          All projects
-        </Link>
+    <article className="pt-10 md:pt-14">
+      <BackLink href="/projects">All projects</BackLink>
 
-        <MarginGrid className="mt-10 md:mt-14" margin={<p className="section-label md:pt-4">Project</p>}>
-          <h1 className="display-title">
-            {project.title}
-            {project.draft && <span className="draft-badge">Draft</span>}
-          </h1>
-          <p className="mt-6 max-w-[38rem] text-[1.3rem] leading-[1.5] text-muted">{project.summary}</p>
-          {project.highlight && (
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-wash px-3.5 py-1.5 font-mono text-xs text-tea">
-              <Sparkle className="size-3" />
-              {project.highlight}
-            </p>
-          )}
-        </MarginGrid>
+      <header className="mt-8 max-w-3xl">
+        {project.tags.length > 0 && (
+          <p className="text-sm font-semibold text-accent">{project.tags.join(" · ")}</p>
+        )}
+        <h1 className="mt-3 text-4xl font-bold tracking-tight text-ink md:text-5xl">
+          {project.title}
+          {project.draft && <span className="draft-badge">Draft</span>}
+        </h1>
+        <p className="mt-5 text-lg leading-8 text-muted">{project.summary}</p>
+        {project.highlight && (
+          <div className="mt-6">
+            <HighlightBadge text={project.highlight} />
+          </div>
+        )}
       </header>
 
-      {project.cover && (
-        <Image
-          src={project.cover}
-          alt={project.coverAlt ?? ""}
-          width={1600}
-          height={900}
-          sizes="(min-width: 1088px) 1024px, 100vw"
-          className="mb-14 h-auto w-full rounded-xl border border-rule"
-          priority
-        />
+      {cover ? (
+        <div className="mt-10">
+          <MediaHero item={cover} />
+        </div>
+      ) : (
+        site.showMediaPlaceholders && (
+          <div className="mt-10">
+            <MediaPlaceholder slug={project.slug} />
+          </div>
+        )
       )}
 
-      <div className="border-t border-rule pt-10 md:pt-14">
-        <MarginGrid
-          margin={
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 font-mono text-xs sm:grid-cols-3 md:grid-cols-1">
+      <div className="mt-10 grid gap-10 border-t border-line pt-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
+        <aside className="lg:order-2 lg:sticky lg:top-24 lg:self-start">
+          <div className="card bg-surface p-6">
+            <h2 className="text-sm font-semibold text-ink">Project details</h2>
+            <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 text-sm lg:grid-cols-1">
               {facts.map((fact) => (
                 <div key={fact.label}>
-                  <dt className="text-muted">{fact.label}</dt>
+                  <dt className="text-xs font-medium text-subtle">{fact.label}</dt>
                   <dd className="mt-1 text-ink">{fact.value}</dd>
                 </div>
               ))}
-              {project.stack.length > 0 && (
-                <div className="col-span-2 sm:col-span-3 md:col-span-1">
-                  <dt className="text-muted">Stack</dt>
-                  <dd className="mt-1">
-                    <ul className="slash-list leading-[1.7] text-ink md:block md:[&>li]:after:hidden">
-                      {project.stack.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              )}
-              {project.links.length > 0 && (
-                <div className="col-span-2 sm:col-span-3 md:col-span-1">
-                  <dt className="text-muted">Links</dt>
-                  <dd className="mt-1">
-                    <ul className="flex flex-wrap gap-x-4 gap-y-1 md:block md:space-y-1">
-                      {project.links.map((link) => (
-                        <li key={link.href}>
-                          <a
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="link inline-flex items-center gap-1"
-                          >
-                            {link.label}
-                            <ArrowUpRight className="size-3" />
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              )}
             </dl>
-          }
-        >
-          <div className="max-w-[42rem]">
-            <MDXContent source={project.body} />
+
+            {project.stack.length > 0 && (
+              <div className="mt-6 border-t border-line pt-5">
+                <h3 className="text-xs font-medium text-subtle">Tech stack</h3>
+                <div className="mt-3">
+                  <TechTags items={project.stack} />
+                </div>
+              </div>
+            )}
+
+            {project.links.length > 0 && (
+              <div className="mt-6 flex flex-col gap-2 border-t border-line pt-5">
+                {project.links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary justify-between"
+                  >
+                    {link.label}
+                    <ArrowUpRight className="size-4 text-subtle" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
-        </MarginGrid>
+        </aside>
+
+        <div className="min-w-0 max-w-3xl lg:order-1">
+          <MDXContent source={project.body} />
+          <MediaGallery items={gallery} />
+        </div>
       </div>
 
-      <nav
-        aria-label="More projects"
-        className="mt-20 grid gap-6 border-t border-rule pt-8 sm:grid-cols-2 md:mt-28"
-      >
-        {previous ? (
-          <Link href={`/projects/${previous.slug}`} prefetch className="group">
-            <span className="inline-flex items-center gap-2 font-mono text-xs text-muted">
-              <ArrowLeft className="size-3.5" /> Previous
-            </span>
-            <span className="mt-2 block font-serif text-[1.35rem] leading-tight transition-colors group-hover:text-tea">
-              {previous.title}
-            </span>
-          </Link>
-        ) : (
-          <span />
-        )}
-        {next && (
-          <Link href={`/projects/${next.slug}`} prefetch className="group sm:text-right">
-            <span className="inline-flex items-center gap-2 font-mono text-xs text-muted">
-              Next <ArrowRight className="size-3.5" />
-            </span>
-            <span className="mt-2 block font-serif text-[1.35rem] leading-tight transition-colors group-hover:text-tea">
-              {next.title}
-            </span>
-          </Link>
-        )}
-      </nav>
+      <PagerLinks
+        label="More projects"
+        previous={previous && { href: `/projects/${previous.slug}`, title: previous.title, caption: "Previous project" }}
+        next={next && { href: `/projects/${next.slug}`, title: next.title, caption: "Next project" }}
+      />
     </article>
   );
 }

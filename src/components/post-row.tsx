@@ -1,24 +1,24 @@
 import Link from "next/link";
 import type { PostMeta } from "@/lib/content";
-import { formatDate, formatShort } from "@/lib/format";
+import { formatDate } from "@/lib/format";
 
-export function PostRow({ post, showYear = false }: { post: PostMeta; showYear?: boolean }) {
+export function PostRow({ post }: { post: PostMeta }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
       prefetch
-      className="group grid gap-x-6 gap-y-1 py-6 sm:grid-cols-[7rem_minmax(0,1fr)]"
+      className="group grid gap-x-8 gap-y-1.5 py-6 sm:grid-cols-[9rem_minmax(0,1fr)]"
     >
-      <time dateTime={post.date} className="font-mono text-xs text-muted sm:pt-2">
-        {showYear ? formatDate(post.date) : formatShort(post.date)}
+      <time dateTime={post.date} className="text-sm text-subtle sm:pt-0.5">
+        {formatDate(post.date)}
       </time>
       <div>
-        <h3 className="font-serif text-[1.4rem] leading-[1.25] tracking-[-0.01em] transition-colors group-hover:text-tea">
+        <h3 className="text-lg font-semibold tracking-tight text-ink transition-colors group-hover:text-accent">
           {post.title}
           {post.draft && <span className="draft-badge">Draft</span>}
         </h3>
-        <p className="mt-1.5 leading-[1.55] text-muted">{post.description}</p>
-        <p className="mt-2 font-mono text-xs text-muted">
+        <p className="mt-1.5 leading-7 text-muted">{post.description}</p>
+        <p className="mt-2 text-xs font-medium text-subtle">
           {post.readingTime} min read
           {post.tags.length > 0 && <> · {post.tags.join(", ")}</>}
         </p>
@@ -27,12 +27,12 @@ export function PostRow({ post, showYear = false }: { post: PostMeta; showYear?:
   );
 }
 
-export function PostList({ posts, showYear }: { posts: PostMeta[]; showYear?: boolean }) {
+export function PostList({ posts }: { posts: PostMeta[] }) {
   return (
-    <ul className="-mt-6 divide-y divide-rule">
+    <ul className="-my-6 divide-y divide-line">
       {posts.map((post) => (
         <li key={post.slug}>
-          <PostRow post={post} showYear={showYear} />
+          <PostRow post={post} />
         </li>
       ))}
     </ul>

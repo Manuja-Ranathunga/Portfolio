@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import { site } from "@/config/site";
+import { Rss, SocialGlyph } from "./icons";
 
 /** Captured at build time; the footer year updates whenever the site is redeployed. */
 async function BuildYear() {
@@ -10,22 +11,32 @@ async function BuildYear() {
 
 export function SiteFooter() {
   return (
-    <footer className="container-page mt-10 md:mt-16">
-      <div className="flex flex-col gap-4 border-t border-rule py-8 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © <BuildYear /> {site.name}
-        </p>
-        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+    <footer className="mt-16 border-t border-line bg-surface">
+      <div className="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-sm font-semibold text-ink">{site.name}</p>
+          <p className="mt-1 text-sm text-subtle">
+            © <BuildYear /> · {site.role}, {site.affiliation}
+          </p>
+        </div>
+        <ul className="flex items-center gap-2">
           {site.socials.map((social) => (
             <li key={social.href}>
-              <a href={social.href} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
-                {social.label}
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                title={social.label}
+                className="icon-btn bg-bg"
+              >
+                <SocialGlyph icon={social.icon} className="size-[1.05rem]" />
               </a>
             </li>
           ))}
           <li>
-            <a href="/feed.xml" className="hover:text-ink">
-              RSS
+            <a href="/feed.xml" aria-label="RSS feed" title="RSS feed" className="icon-btn bg-bg">
+              <Rss className="size-[1.1rem]" />
             </a>
           </li>
         </ul>

@@ -16,9 +16,10 @@ npm start        # serve the production build
 
 | To change… | Edit |
 | --- | --- |
-| Name, intro, social links, the "Now" list | `src/config/site.ts` |
+| Name, intro, social links, the "Currently" cards | `src/config/site.ts` |
 | About page: bio, education, experience, awards, skills… | `src/config/profile.ts` |
 | Projects | `content/projects/*.mdx` |
+| Project screenshots and videos | `public/media/projects/<project>/` |
 | Blog posts | `content/blog/*.mdx` |
 | Photo | `src/assets/portrait.jpg` (replace the file, keep the name) |
 | CV | `public/cv/Manuja_Ranathunga_CV.pdf` |
@@ -30,6 +31,34 @@ npm start        # serve the production build
    The file name becomes the URL: `/projects/your-project`.
 2. Fill in the frontmatter and write the page in Markdown below it.
 3. Set `featured: true` to show it on the home page.
+
+## Add screenshots and demo videos
+
+Every project has a media folder named after its file in `content/projects/`:
+
+```
+public/media/projects/
+├── trendcast/                     ← content/projects/trendcast.mdx
+├── agricultural-price-forecasting/
+└── …
+```
+
+Drop images (`.png`, `.jpg`, `.webp`, `.gif`, `.svg`) or videos (`.mp4`, `.webm`) into a
+project's folder and they appear automatically, with no code changes:
+
+- **Order:** files are sorted by name, so number them: `01-dashboard.png`, `02-demo.mp4`.
+- **Cover:** the first file is shown on the project card and at the top of the project page.
+  To choose a different one, add `cover: some-file.png` to the project's frontmatter.
+- **Captions:** come from the file name: `02-admin_dashboard.png` becomes "Admin dashboard".
+- **Video thumbnail (optional):** add an image with the same name plus `.poster`, e.g.
+  `demo.mp4` + `demo.poster.jpg`.
+
+Until a folder has files, the project shows a "media coming soon" placeholder while you run
+`npm run dev`. The live site hides empty placeholders; set `showMediaPlaceholders: true` in
+`src/config/site.ts` to show them there too.
+
+For a new project, create its folder with the same name as the new `.mdx` file.
+Keep videos short and compressed (MP4/H.264, ideally under ~20 MB). GitHub rejects files over 100 MB.
 
 ## Write a blog post
 

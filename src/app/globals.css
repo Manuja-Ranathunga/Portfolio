@@ -2,46 +2,64 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* ------------------------------------------------------------------ */
-/* Tokens: warm paper by day, warm charcoal by night, one tea-green ink */
-/* ------------------------------------------------------------------ */
+/* ---------------------------------------------------------------- */
+/* Tokens: clean white + slate, one deep-blue accent                 */
+/* ---------------------------------------------------------------- */
 
 :root {
-  --paper: #f5f0e6;
-  --paper-raised: #ece5d6;
-  --ink: #1f1d1a;
-  --ink-muted: #5f594f;
-  --rule: #ddd4c3;
-  --tea: #2d5b45;
-  --tea-wash: #dde6d5;
-  --warn: #a8582a;
-  --grain-opacity: 0.045;
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --line: #e2e8f0;
+  --ink: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  --on-accent: #ffffff;
+  --tag: #f1f5f9;
+  --tag-ink: #334155;
+  --success: #047857;
+  --warn: #b45309;
+  --shadow: 15 23 42;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --paper: #161511;
-  --paper-raised: #201e19;
-  --ink: #ebe5d8;
-  --ink-muted: #a59e91;
-  --rule: #34312a;
-  --tea: #95c0a2;
-  --tea-wash: #233128;
-  --warn: #dd9466;
-  --grain-opacity: 0.035;
+  --bg: #0b1120;
+  --surface: #111a2e;
+  --line: #1e293b;
+  --ink: #e2e8f0;
+  --muted: #a1aec2;
+  --subtle: #8391a7;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-soft: #13213d;
+  --on-accent: #0b1120;
+  --tag: #16213a;
+  --tag-ink: #cbd5e1;
+  --success: #34d399;
+  --warn: #fbbf24;
+  --shadow: 0 0 0;
   color-scheme: dark;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-raised: var(--paper-raised);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
   --color-ink: var(--ink);
-  --color-muted: var(--ink-muted);
-  --color-rule: var(--rule);
-  --color-tea: var(--tea);
-  --color-wash: var(--tea-wash);
-  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-tag: var(--tag);
+  --color-tag-ink: var(--tag-ink);
+  --color-success: var(--success);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 /* ---------------------------------------------------------------- */
@@ -50,41 +68,27 @@
 
 @layer base {
   html {
-    background: var(--paper);
+    background: var(--bg);
     color: var(--ink);
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 2rem;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    font-family: var(--font-serif);
-    font-size: 1.125rem;
-    line-height: 1.6;
-    font-optical-sizing: auto;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* A faint paper grain. Decorative only, never intercepts clicks. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    pointer-events: none;
-    opacity: var(--grain-opacity);
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  }
-
   ::selection {
-    background: var(--tea-wash);
-    color: var(--ink);
+    background: color-mix(in oklab, var(--accent) 22%, transparent);
   }
 
   :focus-visible {
-    outline: 2px solid var(--tea);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 
   h1,
@@ -106,12 +110,12 @@
 @layer components {
   .container-page {
     width: 100%;
-    max-width: 68rem;
+    max-width: 72rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 40rem) {
     .container-page {
       padding-inline: 2rem;
     }
@@ -123,153 +127,157 @@
     top: -4rem;
     z-index: 60;
     padding: 0.5rem 1rem;
-    border-radius: 999px;
+    border-radius: 0.5rem;
     background: var(--ink);
-    color: var(--paper);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
+    color: var(--bg);
+    font-size: 0.875rem;
+    font-weight: 500;
   }
 
   .skip-link:focus {
     top: 1rem;
   }
 
-  /* Margin labels: the notebook's handwritten-feeling side notes. */
-  .section-label {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.15rem;
-    line-height: 1.4;
-    color: var(--ink-muted);
-  }
-
-  .display-title {
-    font-family: var(--font-serif);
-    font-size: clamp(2.6rem, 6.5vw, 4.5rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-  }
-
-  .link {
-    color: var(--tea);
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    text-decoration-color: color-mix(in oklab, var(--tea) 40%, transparent);
-    transition: text-decoration-color 0.2s;
-  }
-
-  .link:hover {
-    text-decoration-color: currentColor;
-  }
-
   .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
-    border-radius: 999px;
-    padding: 0.7rem 1.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
+    height: 2.75rem;
+    padding-inline: 1.125rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
     line-height: 1;
+    white-space: nowrap;
     transition:
-      background-color 0.2s,
-      border-color 0.2s,
-      color 0.2s;
+      background-color 0.15s,
+      border-color 0.15s,
+      color 0.15s;
   }
 
-  .btn-solid {
-    background: var(--ink);
-    color: var(--paper);
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
   }
 
-  .btn-solid:hover {
-    background: var(--tea);
+  .btn-primary:hover {
+    background: var(--accent-hover);
   }
 
-  .btn-ghost {
-    border: 1px solid var(--rule);
+  .btn-secondary {
+    border: 1px solid var(--line);
+    background: var(--bg);
     color: var(--ink);
   }
 
-  .btn-ghost:hover {
+  .btn-secondary:hover {
+    background: var(--surface);
+    border-color: color-mix(in oklab, var(--subtle) 45%, var(--line));
+  }
+
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    color: var(--muted);
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+
+  .icon-btn:hover {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    background: var(--bg);
+  }
+
+  .card-link {
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s,
+      transform 0.2s;
+  }
+
+  .card-link:hover {
+    border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
+    box-shadow: 0 10px 30px -12px rgb(var(--shadow) / 0.18);
+    transform: translateY(-2px);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.375rem;
+    background: var(--tag);
+    padding: 0.2rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--tag-ink);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.25rem;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      color 0.15s;
+  }
+
+  .chip:hover {
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  .chip[aria-pressed="true"],
+  .chip[aria-current="page"] {
     border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
   }
 
-  /* "Python / FastAPI / React" lists */
-  .slash-list {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 0.5rem;
-    row-gap: 0.15rem;
+  .text-link {
+    color: var(--accent);
+    font-weight: 500;
+    transition: color 0.15s;
   }
 
-  .slash-list > li:not(:last-child)::after {
-    content: "/";
-    margin-left: 0.5rem;
-    opacity: 0.45;
+  .text-link:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .draft-badge {
     margin-left: 0.6rem;
-    padding: 0.15rem 0.5rem;
-    border: 1px dashed var(--tea);
-    border-radius: 999px;
-    font-family: var(--font-mono);
+    padding: 0.1rem 0.45rem;
+    border: 1px dashed var(--warn);
+    border-radius: 0.375rem;
     font-size: 0.65rem;
-    letter-spacing: 0.04em;
+    font-weight: 600;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     vertical-align: middle;
-    color: var(--tea);
+    color: var(--warn);
   }
-
-  /* The hero portrait, set into the headline like a word. */
-  .portrait-chip {
-    position: relative;
-    display: inline-block;
-    width: 1.45em;
-    height: 0.82em;
-    margin-inline: 0.04em;
-    vertical-align: -0.04em;
-    overflow: hidden;
-    border-radius: 999px;
-    transform: rotate(-4deg);
-    box-shadow:
-      0 0 0 0.045em var(--paper),
-      0 0 0 calc(0.045em + 1px) var(--rule);
-    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  .hero-title:hover .portrait-chip {
-    transform: rotate(0deg) scale(1.06);
-  }
-}
-
-/* ---------------------------------------------------------------- */
-/* Motion: one orchestrated entrance on the home page                */
-/* ---------------------------------------------------------------- */
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.4em);
-  }
-}
-
-@keyframes chip-in {
-  from {
-    opacity: 0;
-    transform: rotate(-16deg) scale(0.5);
-  }
-}
-
-.rise {
-  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  animation-delay: var(--delay, 0ms);
-}
-
-.portrait-chip.rise {
-  animation-name: chip-in;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -279,6 +287,10 @@
     animation: none !important;
     transition-duration: 0s !important;
   }
+
+  .card-link:hover {
+    transform: none;
+  }
 }
 
 /* ---------------------------------------------------------------- */
@@ -287,43 +299,51 @@
 
 @layer components {
   .prose {
-    font-size: 1.1875rem;
-    line-height: 1.72;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--ink);
   }
 
   .prose > * + * {
-    margin-top: 1.15em;
-  }
-
-  .prose h2 {
-    margin-top: 2.2em;
-    font-size: 1.85rem;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-  }
-
-  .prose h3 {
-    margin-top: 1.9em;
-    font-size: 1.4rem;
-    line-height: 1.3;
-    font-weight: 500;
-  }
-
-  .prose h2 + *,
-  .prose h3 + * {
-    margin-top: 0.6em;
+    margin-top: 1.25em;
   }
 
   .prose > :first-child {
     margin-top: 0;
   }
 
+  .prose h2 {
+    margin-top: 2.25em;
+    font-size: 1.5rem;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .prose h3 {
+    margin-top: 1.9em;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .prose h2 + *,
+  .prose h3 + * {
+    margin-top: 0.75em;
+  }
+
+  .prose p,
+  .prose li {
+    color: color-mix(in oklab, var(--ink) 82%, var(--muted));
+  }
+
   .prose a:not(.heading-anchor) {
-    color: var(--tea);
+    color: var(--accent);
+    font-weight: 500;
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
-    text-decoration-color: color-mix(in oklab, var(--tea) 40%, transparent);
+    text-decoration-color: color-mix(in oklab, var(--accent) 35%, transparent);
   }
 
   .prose a:not(.heading-anchor):hover {
@@ -332,95 +352,79 @@
 
   .prose .heading-anchor:hover::after {
     content: " #";
-    color: var(--tea);
+    color: var(--subtle);
   }
 
   .prose strong {
     font-weight: 600;
+    color: var(--ink);
   }
 
   .prose ul,
   .prose ol {
-    padding-left: 1.35em;
+    padding-left: 1.4em;
   }
 
-  .prose ul > li {
-    position: relative;
-  }
-
-  .prose ul > li::before {
-    content: "";
-    position: absolute;
-    left: -1.05em;
-    top: 0.72em;
-    width: 0.34em;
-    height: 0.34em;
-    border-radius: 999px;
-    background: var(--tea);
+  .prose ul {
+    list-style: disc;
   }
 
   .prose ol {
     list-style: decimal;
   }
 
-  .prose ol > li::marker {
-    color: var(--tea);
-    font-family: var(--font-mono);
-    font-size: 0.8em;
+  .prose li::marker {
+    color: var(--subtle);
   }
 
   .prose li + li,
   .prose li > ul,
   .prose li > ol {
-    margin-top: 0.45em;
+    margin-top: 0.5em;
   }
 
   .prose blockquote {
-    border-left: 2px solid var(--tea);
+    border-left: 3px solid var(--accent);
     padding-left: 1.1em;
+    color: var(--muted);
     font-style: italic;
-    color: var(--ink-muted);
   }
 
   .prose hr {
-    border: 0;
-    margin-block: 2.6em;
-    text-align: center;
-  }
-
-  .prose hr::after {
-    content: "⁂";
-    color: var(--ink-muted);
+    margin-block: 2.5em;
+    border-color: var(--line);
   }
 
   .prose img {
-    border-radius: 10px;
+    border-radius: 0.75rem;
+    border: 1px solid var(--line);
   }
 
   .prose figure figcaption {
     margin-top: 0.6rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--ink-muted);
+    font-size: 0.875rem;
+    color: var(--subtle);
+    text-align: center;
   }
 
   .prose :not(pre) > code {
-    padding: 0.12em 0.38em;
-    border-radius: 5px;
-    background: var(--paper-raised);
+    padding: 0.15em 0.4em;
+    border-radius: 0.375rem;
+    background: var(--tag);
     font-family: var(--font-mono);
-    font-size: 0.8em;
+    font-size: 0.85em;
+    color: var(--ink);
   }
 
   /* Code blocks (rehype-pretty-code + Shiki, light/dark themes) */
   .prose pre {
     overflow-x: auto;
-    padding-block: 1.1rem;
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    background: var(--paper-raised);
+    padding-block: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
     font-family: var(--font-mono);
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     line-height: 1.7;
   }
 
@@ -433,8 +437,8 @@
   }
 
   .prose pre [data-highlighted-line] {
-    background: var(--tea-wash);
-    box-shadow: inset 2px 0 var(--tea);
+    background: color-mix(in oklab, var(--accent) 10%, transparent);
+    box-shadow: inset 3px 0 var(--accent);
   }
 
   .prose code[data-theme],
@@ -449,13 +453,13 @@
 
   .prose [data-rehype-pretty-code-title] {
     padding: 0.55rem 1.25rem;
-    border: 1px solid var(--rule);
+    border: 1px solid var(--line);
     border-bottom: 0;
-    border-radius: 12px 12px 0 0;
-    background: var(--paper-raised);
+    border-radius: 0.75rem 0.75rem 0 0;
+    background: var(--tag);
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--ink-muted);
+    color: var(--muted);
   }
 
   .prose [data-rehype-pretty-code-title] + pre {
@@ -466,28 +470,32 @@
 
   .prose .table-wrap {
     overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
   }
 
   .prose table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
 
   .prose th,
   .prose td {
-    padding: 0.55em 0.8em;
-    border-bottom: 1px solid var(--rule);
+    padding: 0.7em 1em;
     text-align: left;
   }
 
   .prose th {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .prose tr + tr td {
+    border-top: 1px solid var(--line);
   }
 
   .prose .katex-display {
@@ -498,23 +506,21 @@
 
   .callout {
     padding: 1rem 1.25rem;
-    border: 1px solid var(--rule);
-    border-left: 3px solid var(--tea);
-    border-radius: 10px;
-    background: color-mix(in oklab, var(--paper-raised) 60%, transparent);
-    font-size: 1.05rem;
+    border: 1px solid color-mix(in oklab, var(--accent) 25%, var(--line));
+    border-radius: 0.75rem;
+    background: var(--accent-soft);
+    font-size: 0.975rem;
   }
 
   .callout[data-type="warning"] {
-    border-left-color: var(--warn);
+    border-color: color-mix(in oklab, var(--warn) 35%, var(--line));
+    background: color-mix(in oklab, var(--warn) 8%, var(--bg));
   }
 
   .callout-title {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--tea);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent);
   }
 
   .callout[data-type="warning"] .callout-title {
