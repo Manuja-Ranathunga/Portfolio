@@ -22,12 +22,6 @@ export const site = {
       "I build software end to end: web backends, event-driven systems, data pipelines and the machine learning models on top of them. I'm specializing in Data Science & Engineering.",
   },
 
-  /** Optional badge above your name on the home page. Remove it to hide the badge. */
-  highlight: {
-    text: "Best Paper Award · IEEE MERCon 2026",
-    href: "/projects/agricultural-price-forecasting",
-  } as { text: string; href: string } | undefined,
-
   /** Absolute URL of the deployed site. Set NEXT_PUBLIC_SITE_URL once you have a domain. */
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import portrait from "@/assets/portrait.jpg";
-import { ArrowRight, Award, Download, SocialGlyph } from "@/components/icons";
+import { ArrowRight, Download, SocialGlyph } from "@/components/icons";
 import { Section, ViewAllLink } from "@/components/layout";
 import { PostList } from "@/components/post-row";
 import { ProjectCard } from "@/components/project-card";
@@ -34,21 +34,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="grid items-center gap-10 py-14 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16 md:py-24">
         <div className="order-2 md:order-1">
-          {site.highlight && (
-            <Link
-              href={site.highlight.href}
-              prefetch
-              className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pr-3 pl-2 text-xs font-medium text-muted transition-colors hover:text-ink"
-            >
-              <span className="grid size-5 place-items-center rounded-full bg-accent-soft text-accent">
-                <Award className="size-3.5" />
-              </span>
-              {site.highlight.text}
-              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          )}
-
-          <h1 className="mt-6 text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">
             {site.name}
           </h1>
           <p className="mt-4 text-lg font-medium text-ink/80 sm:text-xl">{site.hero.title}</p>
@@ -123,7 +109,7 @@ export default function HomePage() {
       {featured.length > 0 && (
         <Section
           title="Featured projects"
-          description="A selection of recent work across machine learning, distributed systems and web development."
+          description="Selected work across machine learning, distributed systems and web development."
           action={<ViewAllLink href="/projects">View all {projectCount} projects</ViewAllLink>}
         >
           <ul className="grid gap-5 md:grid-cols-2">
