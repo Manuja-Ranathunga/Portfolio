@@ -64,6 +64,41 @@ export function Award(props: IconProps) {
   );
 }
 
+export function Briefcase(props: IconProps) {
+  return (
+    <svg {...stroke} {...props}>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3 12.5h18" />
+    </svg>
+  );
+}
+
+export function GraduationCap(props: IconProps) {
+  return (
+    <svg {...stroke} {...props}>
+      <path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z" />
+      <path d="M6 11.3V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.7M22 9.5V15" />
+    </svg>
+  );
+}
+
+export function CodeIcon(props: IconProps) {
+  return (
+    <svg {...stroke} {...props}>
+      <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" />
+    </svg>
+  );
+}
+
+export function Mountain(props: IconProps) {
+  return (
+    <svg {...stroke} {...props}>
+      <path d="m3 20 6.5-11 4 6.5 2.5-4L21 20H3Z" />
+      <path d="m7.7 12.2 1.8 1.3 1.6-1.4" />
+    </svg>
+  );
+}
+
 export function Rss(props: IconProps) {
   return (
     <svg {...stroke} {...props}>

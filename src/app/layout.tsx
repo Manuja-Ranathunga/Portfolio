@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · ${site.role}`,
+    default: `${site.name} · ${site.work?.title ?? site.role}`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -57,7 +57,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="flex min-h-dvh flex-col">
+      <body className="relative isolate flex min-h-dvh flex-col">
+        <div className="page-backdrop" aria-hidden />
         <a href="#content" className="skip-link">
           Skip to content
         </a>

@@ -22,13 +22,19 @@ export type Publication = {
 
 export const profile = {
   bio: [
-    "I'm Manuja, a Computer Science & Engineering undergraduate at the University of Moratuwa, specializing in Data Science & Engineering.",
+    "I'm Manuja, a Computer Science & Engineering undergraduate at the University of Moratuwa, specializing in Data Science & Engineering, and currently a Software Engineer Intern at Softlogic BPO Services.",
     "I like working on the whole path from raw data to a product people can use: designing schemas and APIs, wiring up pipelines and event streams, training models, and shipping them behind a clean interface. Recent work includes a system that forecasts YouTube views before a video is uploaded, a predictive-maintenance platform built on event-driven microservices, and research on agricultural price volatility in Sri Lanka.",
     "Away from the keyboard I hike with the Mora Hiking Club and enter the odd coding or robotics competition. I use this site to keep track of what I build and to write about what I'm learning.",
   ],
 
   /** Internships, jobs, teaching or research roles. Newest first. */
-  experience: [] as Entry[],
+  experience: [
+    {
+      title: "Software Engineer Intern",
+      org: "Softlogic BPO Services (Pvt) Ltd",
+      period: "Dec 2026 – present",
+    },
+  ] as Entry[],
 
   education: [
     {

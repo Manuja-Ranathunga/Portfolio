@@ -4,12 +4,14 @@ import { ArrowLeft, ArrowRight } from "./icons";
 
 /** A titled page section, separated from the one above by a rule. */
 export function Section({
+  eyebrow,
   title,
   description,
   action,
   children,
   id,
 }: {
+  eyebrow?: string;
   title: string;
   description?: ReactNode;
   action?: ReactNode;
@@ -18,8 +20,9 @@ export function Section({
 }) {
   return (
     <section id={id} className="border-t border-line py-16 md:py-20">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-10">
+      <div className="reveal mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-10">
         <div>
+          {eyebrow && <p className="mb-2 text-sm font-semibold text-accent">{eyebrow}</p>}
           <h2 className="text-2xl font-semibold tracking-tight text-ink md:text-[1.75rem]">{title}</h2>
           {description && <p className="mt-2 max-w-2xl text-muted">{description}</p>}
         </div>
