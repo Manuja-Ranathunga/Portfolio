@@ -7,8 +7,16 @@ description: One or two sentences for lists, link previews and RSS.   # required
 date: 2026-12-01                           # required, publish date
 updated: 2026-12-15                        # optional, shown when you revise a post
 tags: [Machine Learning, Notes]            # topics; each tag gets its own page
+cover: cover.png                           # optional; defaults to a file named cover.* (see below)
 draft: true                                # true = only visible while running `npm run dev`
 ---
+
+{/*
+  Featured image: put cover.png (or .jpg / .webp) in public/media/blog/<file-name>/,
+  using the same name as this .mdx file. It becomes the thumbnail in lists and the
+  image at the top of the post. Other images in that folder can be used in the post:
+  ![Alt text](/media/blog/<file-name>/diagram.png)
+*/}
 
 Start writing here. Markdown, code blocks, math and the <Callout> and <Figure>
 components all work. See style-guide.mdx for examples of each.

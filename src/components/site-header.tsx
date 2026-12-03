@@ -5,9 +5,9 @@ import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md supports-[backdrop-filter]:bg-bg/70">
+    <header className="site-header sticky top-0 z-40 bg-bg/85 backdrop-blur-md supports-[backdrop-filter]:bg-bg/70">
       <div className="container-page flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="text-[0.95rem] font-semibold tracking-tight text-ink">
+        <Link href="/" className="text-[0.95rem] font-semibold tracking-tight text-ink transition-colors hover:text-accent">
           <span className="sm:hidden">{site.shortName}</span>
           <span className="hidden sm:inline">{site.name}</span>
         </Link>

@@ -1,0 +1,78 @@
+---
+title: Building a small ETL pipeline with the YouTube Data API
+description: Collecting channel and video metadata on a schedule, storing it in PostgreSQL, and keeping the job cheap enough to run every day.
+date: 2026-11-20
+tags: [Data Engineering, Python]
+draft: true
+---
+
+<Callout title="Sample post">
+Placeholder content for previewing the blog layout. Rewrite or delete this file before publishing.
+</Callout>
+
+Forecasting anything starts with data you can trust. Before a single model was trained, the most valuable piece of work was a boring one: a job that wakes up every night, asks the YouTube Data API what changed, and writes the answer somewhere safe.
+
+This post walks through the shape of that pipeline and the few decisions that made it reliable.
+
+## The shape of the pipeline
+
+1. **Extract:** fetch channel statistics and each channel's recent uploads.
+2. **Transform:** normalise timestamps, flatten nested fields and compute view deltas.
+3. **Load:** upsert everything into PostgreSQL so reruns never create duplicates.
+
+Each step is a plain Python function. Keeping them separate makes it easy to rerun one stage when something breaks halfway.
+
+## Extract: be kind to your quota
+
+The API gives you a daily quota, and some calls cost far more than others. Listing a playlist is cheap; searching is expensive. The trick is to never search: every channel has an uploads playlist, and walking it costs a fraction of the quota.
+
+```python title="extract.py" {6-8}
+from googleapiclient.discovery import build
+
+youtube = build("youtube", "v3", developerKey=API_KEY)
+
+def recent_uploads(playlist_id: str, limit: int = 50) -> list[str]:
+    request = youtube.playlistItems().list(
+        part="contentDetails", playlistId=playlist_id, maxResults=limit
+    )
+    response = request.execute()
+    return [item["contentDetails"]["videoId"] for item in response["items"]]
+```
+
+Video statistics can then be fetched in batches of 50 IDs per request, which keeps a full nightly run well inside the free quota.
+
+## Transform: decide what "a day" means
+
+View counts are cumulative, so the interesting number is the change since the last run. Store the raw snapshot, then derive deltas in a view or a downstream job. Never overwrite history.
+
+<Callout type="tip">
+Store timestamps in UTC and convert only when displaying. Publish times, snapshot times and "days since upload" all get simpler.
+</Callout>
+
+## Load: upserts, not inserts
+
+A pipeline that can't be rerun safely will eventually bite you. Upserts make every run idempotent:
+
+```sql
+insert into video_snapshots (video_id, captured_on, views, likes)
+values (%s, %s, %s, %s)
+on conflict (video_id, captured_on)
+do update set views = excluded.views, likes = excluded.likes;
+```
+
+## Scheduling
+
+A scheduled GitHub Actions workflow is enough for a job like this: no servers to babysit, logs for every run, and secrets kept out of the code.
+
+```yaml title=".github/workflows/etl.yml"
+on:
+  schedule:
+    - cron: "0 2 * * *" # every day at 02:00 UTC
+  workflow_dispatch: {}
+```
+
+## What I'd do differently
+
+- Add a small data-quality check after each load, such as row counts and null rates, and fail loudly.
+- Keep a dead-letter table for videos the API refused, instead of retrying forever.
+- Write the schema migrations first, before the extraction code.

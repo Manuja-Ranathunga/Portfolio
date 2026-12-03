@@ -12,7 +12,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
 import { slugify } from "./format";
-import { getProjectMedia, type MediaItem } from "./media";
+import { getPostCover, getProjectMedia, type MediaItem } from "./media";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const SHOW_DRAFTS = process.env.NODE_ENV !== "production";
@@ -53,6 +53,8 @@ const postSchema = z.object({
   date: isoDate,
   updated: isoDate.optional(),
   tags: z.array(z.string()).default([]),
+  /** File name in public/media/blog/<slug>/ to use as the featured image. Defaults to cover.* */
+  cover: z.string().optional(),
   draft: z.boolean().default(false),
 });
 
@@ -66,6 +68,8 @@ export type Post = z.infer<typeof postSchema> & {
   slug: string;
   body: string;
   readingTime: number;
+  /** Featured image from public/media/blog/<slug>/, if there is one. */
+  coverImage?: MediaItem;
 };
 /** List views only need metadata, not the MDX source. */
 export type ProjectMeta = Omit<Project, "body">;
@@ -142,7 +146,11 @@ function readingTime(text: string) {
 function loadPosts(): Post[] {
   return readCollection("blog", postSchema)
     .filter(visible)
-    .map((post) => ({ ...post, readingTime: readingTime(post.body) }))
+    .map((post) => ({
+      ...post,
+      readingTime: readingTime(post.body),
+      coverImage: getPostCover(post.slug, post.title, post.cover),
+    }))
     .sort(newestFirst);
 }
 

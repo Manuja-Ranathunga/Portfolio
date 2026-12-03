@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense, type ReactNode } from "react";
+import { Suspense, type CSSProperties, type ReactNode } from "react";
 import { ArrowUpRight } from "@/components/icons";
 import { BackLink, PageFallback, PagerLinks } from "@/components/layout";
 import { MDXContent } from "@/components/mdx-content";
@@ -60,11 +60,11 @@ async function ProjectArticle({ params }: { params: Params }) {
     <article className="pt-10 md:pt-14">
       <BackLink href="/projects">All projects</BackLink>
 
-      <header className="mt-8 max-w-3xl">
+      <header className="hero-in mt-8 max-w-3xl">
         {project.tags.length > 0 && (
           <p className="text-sm font-semibold text-accent">{project.tags.join(" · ")}</p>
         )}
-        <h1 className="mt-3 text-4xl font-bold tracking-tight text-ink md:text-5xl">
+        <h1 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-ink md:text-5xl">
           {project.title}
           {project.draft && <span className="draft-badge">Draft</span>}
         </h1>
@@ -77,7 +77,7 @@ async function ProjectArticle({ params }: { params: Params }) {
       </header>
 
       {cover ? (
-        <div className="mt-10">
+        <div className="hero-in mt-10" style={{ "--d": "120ms" } as CSSProperties}>
           <MediaHero item={cover} />
         </div>
       ) : (
@@ -118,10 +118,10 @@ async function ProjectArticle({ params }: { params: Params }) {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-secondary justify-between"
+                    className="btn btn-secondary group justify-between"
                   >
                     {link.label}
-                    <ArrowUpRight className="size-4 text-subtle" />
+                    <ArrowUpRight className="size-4 text-subtle transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 ))}
               </div>

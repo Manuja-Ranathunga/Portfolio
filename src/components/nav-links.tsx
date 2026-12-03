@@ -15,7 +15,7 @@ export function NavLinks({ items }: { items: { label: string; href: string }[] }
             <Link
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className="rounded-md px-2.5 py-2 text-sm font-medium text-muted transition-colors hover:text-ink sm:px-3 aria-[current=page]:text-accent"
+              className="nav-link"
             >
               {item.label}
             </Link>

@@ -24,7 +24,7 @@ export default function BlogPage() {
         </p>
         <a href="/feed.xml" className="text-link mt-4 inline-flex items-center gap-1.5 text-sm">
           <Rss className="size-4" />
-          Subscribe via RSS
+          <span className="link-line">Subscribe via RSS</span>
         </a>
       </PageHeader>
 

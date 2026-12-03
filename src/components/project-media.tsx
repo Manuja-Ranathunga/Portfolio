@@ -28,13 +28,13 @@ export function MediaHero({ item }: { item: MediaItem }) {
             width={item.width}
             height={item.height}
             unoptimized={item.unoptimized}
-            priority
+            preload
             sizes="(min-width: 1152px) 1088px, 100vw"
             className="h-auto max-h-[75vh] w-auto max-w-full"
           />
         ) : (
           <div className="relative aspect-video w-full">
-            <Image src={item.src} alt={item.caption} fill unoptimized={item.unoptimized} priority sizes="100vw" className="object-contain" />
+            <Image src={item.src} alt={item.caption} fill unoptimized={item.unoptimized} preload sizes="100vw" className="object-contain" />
           </div>
         )}
       </div>
@@ -43,19 +43,23 @@ export function MediaHero({ item }: { item: MediaItem }) {
   );
 }
 
-/** Cropped preview that fills its parent box, for project cards. */
-export function MediaThumb({ item }: { item: MediaItem }) {
+/**
+ * Cropped preview that fills its parent box, for project cards.
+ * Pass `eager` for cards that are on screen when the page loads.
+ */
+export function MediaThumb({ item, eager = false }: { item: MediaItem; eager?: boolean }) {
+  const loading = eager ? "eager" : undefined;
   if (item.kind === "video") {
     return (
       <>
         {item.poster ? (
-          <Image src={item.poster} alt="" fill sizes="(min-width: 768px) 540px, 100vw" className="object-cover" />
+          <Image src={item.poster} alt="" fill loading={loading} sizes="(min-width: 768px) 540px, 100vw" className="media-zoom object-cover" />
         ) : (
           // Browsers show the frame at 0.1s as a still preview.
           <video src={`${item.src}#t=0.1`} muted playsInline preload="metadata" className="size-full object-cover" />
         )}
         <span className="absolute inset-0 grid place-items-center">
-          <span className="grid size-11 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm">
+          <span className="grid size-11 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-transform duration-300 ease-out group-hover:scale-110">
             <Play className="ml-0.5 size-4" />
           </span>
         </span>
@@ -69,11 +73,10 @@ export function MediaThumb({ item }: { item: MediaItem }) {
       src={item.src}
       alt=""
       fill
+      loading={loading}
       unoptimized={item.unoptimized}
       sizes="(min-width: 768px) 540px, 100vw"
-      className={`transition-transform duration-300 group-hover:scale-[1.02] ${
-        wide ? "bg-white object-contain p-2" : "object-cover object-top"
-      }`}
+      className={`media-zoom ${wide ? "bg-white object-contain p-2" : "object-cover object-top"}`}
     />
   );
 }

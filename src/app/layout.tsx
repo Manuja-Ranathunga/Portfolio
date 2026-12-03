@@ -4,6 +4,7 @@ import portrait from "@/assets/portrait.jpg";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { themeScript } from "@/components/theme-toggle";
+import { revealScript } from "@/lib/reveal-script";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -51,11 +52,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme="light"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: revealScript }} />
       </head>
       <body className="relative isolate flex min-h-dvh flex-col">
         <div className="page-backdrop" aria-hidden />

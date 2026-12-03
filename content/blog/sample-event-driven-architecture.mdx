@@ -1,0 +1,44 @@
+---
+title: Notes on event-driven architecture with Kafka
+description: What changes when services talk through events instead of direct calls, and the trade-offs that come with it.
+date: 2026-05-28
+tags: [Distributed Systems, Backend]
+draft: true
+---
+
+<Callout title="Sample post">
+Placeholder content for previewing the blog layout. Rewrite or delete this file before publishing.
+</Callout>
+
+In a request-driven system, service A calls service B and waits. In an event-driven system, service A announces that something happened, and anyone who cares can react. It sounds like a small change. It reshapes almost everything.
+
+<Figure
+  src="/media/projects/predictive-maintenance-platform/01-system-architecture.png"
+  alt="Architecture diagram: IoT devices publish over MQTT, events flow through Kafka to processing, notification and ML services"
+  width={1024}
+  height={1024}
+  caption="Devices publish telemetry; services consume events from Kafka independently."
+/>
+
+## What you gain
+
+- **Loose coupling:** producers don't know who consumes their events, so new consumers can be added without touching existing code.
+- **Buffering:** if a consumer is slow or down, events wait in the log instead of being lost.
+- **Replay:** a new service can read the history from the beginning and catch up.
+
+## What you pay
+
+- **Eventual consistency:** different services see changes at slightly different times.
+- **Harder debugging:** a single user action can fan out into many asynchronous steps.
+- **Schema discipline:** an event's shape is a contract. Change it carelessly and consumers break silently.
+
+---
+
+## Practical habits
+
+1. Give every event a unique ID and make consumers idempotent, because the same event may arrive twice.
+2. Choose partition keys deliberately; ordering is only guaranteed within a partition.
+3. Version your event schemas from day one.
+4. Track consumer lag. It's the first number to check when something feels slow.
+
+Event-driven design isn't a default. It's a tool for systems where many parts need to react to the same facts, at their own pace.

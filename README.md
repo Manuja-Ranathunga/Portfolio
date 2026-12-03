@@ -20,6 +20,7 @@ npm start        # serve the production build
 | About page: bio, education, experience, awards, skills… | `src/config/profile.ts` |
 | Projects | `content/projects/*.mdx` |
 | Project screenshots and videos | `public/media/projects/<project>/` |
+| Blog post cover images | `public/media/blog/<post>/cover.png` |
 | Blog posts | `content/blog/*.mdx` |
 | Photo | `src/assets/portrait.jpg` (replace the file, keep the name) |
 | CV | `public/cv/Manuja_Ranathunga_CV.pdf` |
@@ -65,6 +66,12 @@ Keep videos short and compressed (MP4/H.264, ideally under ~20 MB). GitHub rejec
 1. Copy `content/blog/_template.mdx` to `content/blog/your-post.mdx`.
 2. Keep `draft: true` while writing: drafts only appear in `npm run dev`.
 3. Remove `draft` (or set it to `false`) to publish.
+
+**Featured image:** create `public/media/blog/<post-file-name>/` and put a `cover.png`
+(or `.jpg` / `.webp`, ideally 1600×900) in it. It's used as the thumbnail in post lists
+and at the top of the post. Other images in that folder can be used inside the post, e.g.
+`![Diagram](/media/blog/my-post/diagram.png)`. Posts without a cover get a generated
+tile with their first topic.
 
 `content/blog/style-guide.mdx` is a draft that shows everything a post can use: code
 blocks with highlighted lines, math (`$…$` and `$$…$$`), tables, `<Callout>` and `<Figure>`.

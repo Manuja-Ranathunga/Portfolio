@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import portrait from "@/assets/portrait.jpg";
 import { ArrowUpRight, Award, Download, SocialGlyph } from "@/components/icons";
 import { Section } from "@/components/layout";
@@ -27,7 +28,7 @@ function Timeline({ entries }: { entries: Entry[] }) {
   return (
     <ol className="relative ml-1.5 border-l border-line">
       {entries.map((entry) => (
-        <li key={`${entry.title}-${entry.period}`} className="relative pb-10 pl-8 last:pb-0">
+        <li key={`${entry.title}-${entry.period}`} className="reveal relative pb-10 pl-8 last:pb-0">
           <span
             className="absolute top-1.5 -left-[5px] size-2.5 rounded-full bg-accent ring-4 ring-bg"
             aria-hidden
@@ -49,7 +50,7 @@ function Timeline({ entries }: { entries: Entry[] }) {
 /** Compact rows, for awards, activities and certifications. */
 function EntryList({ entries }: { entries: Entry[] }) {
   return (
-    <ul className="card divide-y divide-line">
+    <ul className="card reveal divide-y divide-line">
       {entries.map((entry) => (
         <li
           key={`${entry.title}-${entry.period}`}
@@ -88,15 +89,15 @@ export default function AboutPage() {
     <>
       <section className="grid items-start gap-10 pt-12 pb-16 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16 md:pt-20 md:pb-20">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight text-ink md:text-5xl">About me</h1>
-          <div className="mt-6 max-w-2xl space-y-5 text-lg leading-8 text-muted">
+          <h1 className="hero-in text-4xl font-bold tracking-[-0.03em] text-ink md:text-5xl">About me</h1>
+          <div className="hero-in mt-6 max-w-2xl space-y-5 text-lg leading-8 text-muted" style={{ "--d": "90ms" } as CSSProperties}>
             {profile.bio.map((paragraph) => (
               <p key={paragraph.slice(0, 24)}>{paragraph}</p>
             ))}
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href={site.cv} className="btn btn-primary" download>
-              <Download className="size-4" />
+              <Download className="icon-down size-4" />
               Download CV
             </a>
             {site.socials.map((social) => (
@@ -117,9 +118,10 @@ export default function AboutPage() {
           src={portrait}
           alt={`Portrait of ${site.name}`}
           placeholder="blur"
-          priority
+          preload
           sizes="(min-width: 768px) 288px, 192px"
-          className="aspect-[4/5] w-48 rounded-2xl border border-line object-cover object-[50%_25%] shadow-xl shadow-slate-900/10 md:w-72"
+          className="hero-in aspect-[4/5] w-48 rounded-2xl border border-line object-cover object-[50%_25%] shadow-xl shadow-slate-900/10 md:w-72"
+          style={{ "--d": "150ms" } as CSSProperties}
         />
       </section>
 
@@ -139,7 +141,7 @@ export default function AboutPage() {
         <Section title="Skills" description="Languages, frameworks and tools I work with.">
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {profile.skills.map((group) => (
-              <li key={group.group} className="card p-5">
+              <li key={group.group} className="card reveal p-5">
                 <h3 className="text-sm font-semibold text-ink">{group.group}</h3>
                 <ul className="mt-3 flex flex-wrap gap-1.5">
                   {group.items.map((item) => (
@@ -158,14 +160,14 @@ export default function AboutPage() {
         <Section title="Publications">
           <ul className="space-y-4">
             {profile.publications.map((pub) => (
-              <li key={pub.title} className="card p-6">
+              <li key={pub.title} className="card reveal p-6">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
                   <span className="text-subtle">
                     {pub.venue} · {pub.year}
                   </span>
                   {pub.note && (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-accent-soft px-2 py-0.5 text-accent">
-                      <Award className="size-3.5" />
+                    <span className="inline-flex items-center gap-1 rounded-md bg-tag px-2 py-0.5 text-tag-ink">
+                      <Award className="size-3.5 text-amber-600 dark:text-amber-400" />
                       {pub.note}
                     </span>
                   )}
@@ -182,10 +184,10 @@ export default function AboutPage() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn btn-secondary h-9 px-3.5"
+                        className="btn btn-secondary group h-9 px-3.5"
                       >
                         {link.label}
-                        <ArrowUpRight className="size-3.5 text-subtle" />
+                        <ArrowUpRight className="size-3.5 text-subtle transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </a>
                     ))}
                   </div>

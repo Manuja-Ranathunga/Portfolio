@@ -41,9 +41,9 @@ export function ProjectExplorer({ projects, tags }: { projects: ProjectMeta[]; t
       </p>
 
       <ul className="mt-4 grid gap-5 md:grid-cols-2">
-        {shown.map((project) => (
+        {shown.map((project, index) => (
           <li key={project.slug} className="reveal">
-            <ProjectCard project={project} />
+            <ProjectCard project={project} eager={index < 2} />
           </li>
         ))}
       </ul>

@@ -1,0 +1,46 @@
+---
+title: What competitive programming taught me about writing code
+description: Short notes from a season of contest practice, from reading problems carefully to choosing the right data structure.
+date: 2025-12-10
+tags: [Algorithms, C++]
+draft: true
+---
+
+<Callout title="Sample post">
+Placeholder content for previewing the blog layout. Rewrite or delete this file before publishing.
+</Callout>
+
+Contest problems are small, but they train habits that carry over to everyday engineering.
+
+## Read the constraints first
+
+The input limits tell you which algorithms are even possible. Up to $10^5$ elements rules out anything quadratic; up to $20$ invites trying every subset.
+
+## Pick the data structure before the code
+
+Most "hard" problems become easy with the right structure. Prefix sums turn range queries into constant time:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, q;
+    cin >> n >> q;
+    vector<long long> prefix(n + 1, 0);
+    for (int i = 1; i <= n; i++) {
+        long long x;
+        cin >> x;
+        prefix[i] = prefix[i - 1] + x;
+    }
+    while (q--) {
+        int l, r;
+        cin >> l >> r;
+        cout << prefix[r] - prefix[l - 1] << '\n';
+    }
+}
+```
+
+## Test the edges
+
+Empty input, a single element, all values equal, the largest possible numbers. Most wrong answers hide at the boundaries, and the same is true in production code.

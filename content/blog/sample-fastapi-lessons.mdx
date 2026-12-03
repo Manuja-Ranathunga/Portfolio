@@ -1,0 +1,47 @@
+---
+title: Five things I learned shipping my first FastAPI service
+description: Project structure, dependency injection, settings and a few habits that made a small Python API much easier to change.
+date: 2026-10-02
+tags: [Backend, Python]
+draft: true
+---
+
+<Callout title="Sample post">
+Placeholder content for previewing the blog layout. Rewrite or delete this file before publishing.
+</Callout>
+
+FastAPI makes the first endpoint feel effortless. The interesting part starts around the twentieth, when the codebase has to stay easy to change.
+
+## 1. Split by feature, not by file type
+
+Grouping all routers in one folder and all models in another looks tidy at first. Grouping by feature (auth, predictions, admin) keeps related code together and makes each part easier to reason about.
+
+## 2. Let dependencies do the wiring
+
+Dependencies are FastAPI's best feature. Database sessions, the current user and configuration all arrive as function parameters:
+
+```python {4}
+@router.get("/predictions/{prediction_id}")
+def get_prediction(
+    prediction_id: int,
+    user: User = Depends(current_user),
+    db: Session = Depends(get_db),
+):
+    return predictions.get_for_user(db, prediction_id, user.id)
+```
+
+In tests, each dependency can be overridden without touching the route.
+
+## 3. One settings object
+
+Read environment variables in exactly one place, validate them at startup, and fail fast if something is missing. A typo in a variable name should stop the app from booting, not surface as a 500 error a week later.
+
+## 4. Separate request and response models
+
+The model a client sends and the model the API returns are rarely the same. Keeping them separate stops internal fields, like password hashes, from leaking into responses by accident.
+
+## 5. Load heavy things once
+
+Machine learning models can take seconds to load. Load them once at startup in a lifespan handler, keep them in memory, and every request after that is fast.
+
+> The best API code I wrote was the code I didn't have to touch when requirements changed.

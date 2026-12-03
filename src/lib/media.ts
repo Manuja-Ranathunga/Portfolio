@@ -13,7 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { imageSize } from "image-size";
-import { MEDIA_ROOT } from "./media-path";
+import { MEDIA_ROOTS, type MediaCollection } from "./media-path";
 
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 const IMAGE = /\.(png|jpe?g|webp|avif|gif|svg)$/i;
@@ -60,21 +60,27 @@ function dimensions(filePath: string) {
   return size;
 }
 
-const url = (slug: string, file: string) => `/${MEDIA_ROOT}/${slug}/${encodeURIComponent(file)}`;
-
-export function getProjectMedia(slug: string, title: string, cover?: string): MediaItem[] {
-  const dir = path.join(PUBLIC_DIR, MEDIA_ROOT, slug);
+/**
+ * All images and videos in public/<media root>/<slug>/, cover first.
+ * The cover is the frontmatter `cover` file if set, else a file named cover.*,
+ * else the first file by name.
+ */
+function getMedia(collection: MediaCollection, slug: string, title: string, cover?: string): MediaItem[] {
+  const root = MEDIA_ROOTS[collection];
+  const dir = path.join(PUBLIC_DIR, root, slug);
   if (!fs.existsSync(dir)) return [];
 
+  const url = (file: string) => `/${root}/${slug}/${encodeURIComponent(file)}`;
   const all = fs.readdirSync(dir).filter((file) => !file.startsWith(".") && !file.startsWith("_"));
   const files = all
     .filter((file) => (IMAGE.test(file) || VIDEO.test(file)) && !POSTER.test(file))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
 
-  if (cover) {
-    const i = files.indexOf(cover);
+  const preferred = cover ?? files.find((file) => /^cover\./i.test(file));
+  if (preferred) {
+    const i = files.indexOf(preferred);
     if (i > 0) files.unshift(...files.splice(i, 1));
-    if (i === -1) console.warn(`[media] cover "${cover}" not found in public/${MEDIA_ROOT}/${slug}/`);
+    if (i === -1) console.warn(`[media] cover "${preferred}" not found in public/${root}/${slug}/`);
   }
 
   return files.map((file): MediaItem => {
@@ -83,17 +89,34 @@ export function getProjectMedia(slug: string, title: string, cover?: string): Me
       const poster = all.find((f) => POSTER.test(f) && f.replace(POSTER, "") === base);
       return {
         kind: "video",
-        src: url(slug, file),
+        src: url(file),
         caption: captionFrom(file) || `${title} demo`,
-        poster: poster && url(slug, poster),
+        poster: poster && url(poster),
       };
     }
     return {
       kind: "image",
-      src: url(slug, file),
+      src: url(file),
       caption: captionFrom(file) || `${title} screenshot`,
       ...dimensions(path.join(dir, file)),
       unoptimized: /\.(svg|gif)$/i.test(file),
     };
   });
+}
+
+/** Screenshots and videos for a project: public/media/projects/<slug>/ */
+export function getProjectMedia(slug: string, title: string, cover?: string): MediaItem[] {
+  return getMedia("projects", slug, title, cover);
+}
+
+/**
+ * A blog post's featured image: public/media/blog/<slug>/cover.png (or .jpg, .webp),
+ * or the file named by the post's `cover` frontmatter. Other images in the folder
+ * are free to use inside the post.
+ */
+export function getPostCover(slug: string, title: string, cover?: string): MediaItem | undefined {
+  const isCover = (file: string) => (cover ? file === cover : /^cover\./i.test(file));
+  return getMedia("blog", slug, title, cover).find(
+    (item) => item.kind === "image" && isCover(decodeURIComponent(item.src.split("/").pop() ?? "")),
+  );
 }

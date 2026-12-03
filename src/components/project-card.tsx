@@ -24,8 +24,8 @@ export function StatusBadge({ status }: { status: ProjectMeta["status"] }) {
 
 export function HighlightBadge({ text }: { text: string }) {
   return (
-    <span className="inline-flex w-fit items-center gap-1.5 rounded-md bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent">
-      <Award className="size-3.5 shrink-0" />
+    <span className="inline-flex w-fit items-center gap-1.5 rounded-md bg-tag px-2.5 py-1 text-xs font-semibold text-tag-ink">
+      <Award className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
       {text}
     </span>
   );
@@ -46,7 +46,7 @@ export function TechTags({ items, max }: { items: string[]; max?: number }) {
   );
 }
 
-export function ProjectCard({ project }: { project: ProjectMeta }) {
+export function ProjectCard({ project, eager = false }: { project: ProjectMeta; eager?: boolean }) {
   const cover = project.media[0];
   const showMedia = cover || site.showMediaPlaceholders;
 
@@ -58,7 +58,7 @@ export function ProjectCard({ project }: { project: ProjectMeta }) {
     >
       {showMedia && (
         <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-surface">
-          {cover ? <MediaThumb item={cover} /> : <MediaPlaceholder slug={project.slug} compact />}
+          {cover ? <MediaThumb item={cover} eager={eager} /> : <MediaPlaceholder slug={project.slug} compact />}
         </div>
       )}
 
@@ -69,7 +69,7 @@ export function ProjectCard({ project }: { project: ProjectMeta }) {
           ) : (
             <span className="font-medium text-subtle">{yearOf(project.date)}</span>
           )}
-          <ArrowRight className="size-4 text-subtle transition-all group-hover:translate-x-0.5 group-hover:text-accent" />
+          <ArrowRight className="size-4 text-subtle transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:text-accent" />
         </div>
 
         <h3 className="mt-3 text-lg font-semibold tracking-tight text-ink transition-colors group-hover:text-accent">

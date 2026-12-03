@@ -1,0 +1,50 @@
+---
+title: Gradient boosting, explained with vegetable prices
+description: An intuitive walk through how gradient-boosted trees learn from their own mistakes, and when to reach for XGBoost or LightGBM.
+date: 2026-07-15
+tags: [Machine Learning, Time Series]
+draft: true
+---
+
+<Callout title="Sample post">
+Placeholder content for previewing the blog layout. Rewrite or delete this file before publishing.
+</Callout>
+
+Imagine predicting next week's price of carrots. A first guess might be last week's price. It's not bad, but it's wrong in predictable ways: it misses the jump after heavy rain and the dip when a big harvest arrives.
+
+Gradient boosting turns that observation into an algorithm: **start with a simple guess, then keep adding small models that fix what the previous ones got wrong.**
+
+## The idea in one equation
+
+After $m$ rounds, the model is the previous model plus a small correction:
+
+$$
+F_m(x) = F_{m-1}(x) + \eta \, h_m(x)
+$$
+
+Here $h_m$ is a small decision tree trained on the current errors, and $\eta$ is the learning rate, a number like $0.05$ that keeps each step cautious. Many small, careful steps usually beat a few bold ones.
+
+## Why trees work well for prices
+
+Prices respond to thresholds: rain above a certain level, diesel past a certain cost, a holiday week. Trees split on exactly those thresholds, and they handle mixed feature types without much preprocessing.
+
+## XGBoost or LightGBM?
+
+Both are excellent. They mostly differ in how they grow trees and how fast they train:
+
+| | XGBoost | LightGBM |
+| --- | --- | --- |
+| Tree growth | Level by level | Leaf by leaf |
+| Training speed | Fast | Usually faster |
+| Small datasets | Very robust | Can overfit without tuning |
+| Categorical features | Needs encoding | Native support |
+
+In practice, averaging the two often beats either one alone. Their mistakes are different enough to partly cancel out.
+
+## Validate like time matters
+
+Shuffling rows before a train/test split leaks the future into the past. For anything with dates, use time-series cross-validation: train on earlier weeks and test on the weeks that follow.
+
+<Callout type="warning">
+A model that scores well on shuffled data and badly on the next quarter is telling you something. Believe the next quarter.
+</Callout>
